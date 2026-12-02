@@ -1,0 +1,857 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lesson 2 Dialogue 1 Self-Assessment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+/* Layout: one centered column of numbered task cards, matching Ms. Zhu's preview pages (sage + cream) */
+:root{
+  --bg:#f6f5eb; --surface:#fffefa; --soft:#d9eade; --line:#c9d2c4; --fg:#183f39; --muted:#53695e;
+  --accent:#195b49; --accent-fg:#ffffff; --ok:#1f7a4f; --ok-bg:#e1f3e6; --bad:#b3372b; --bad-bg:#fbe5e1;
+  --hl:#fff1b8; --hl-word:#e8f1d9; --focus:#2676ad;
+  --word-bg:#fff6c8; --word-bd:#ecd98a; --name:#1f4e9c; --total:#c62828; --seal:#d32f2f; --star:#f2b705;
+  --display:Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --han:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121a17; --surface:#1a2420; --soft:#20352c; --line:#34473f; --fg:#e4eee7; --muted:#9db3a7;
+  --accent:#5fb894; --accent-fg:#0d1a15; --ok:#6fd39f; --ok-bg:#183a2a; --bad:#ff8f80; --bad-bg:#3d1f1b;
+  --hl:#4a4320; --hl-word:#25382c; --focus:#7cb9e8; --word-bg:#3a3518; --word-bd:#5c5426; --name:#8fb8ff; --total:#ff7a6e; --seal:#ff6b5e; --star:#ffd34d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a17; --surface:#1a2420; --soft:#20352c; --line:#34473f; --fg:#e4eee7; --muted:#9db3a7;
+  --accent:#5fb894; --accent-fg:#0d1a15; --ok:#6fd39f; --ok-bg:#183a2a; --bad:#ff8f80; --bad-bg:#3d1f1b;
+  --hl:#4a4320; --hl-word:#25382c; --focus:#7cb9e8; --word-bg:#3a3518; --word-bd:#5c5426; --name:#8fb8ff; --total:#ff7a6e; --seal:#ff6b5e; --star:#ffd34d; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 var(--body)}
+.wrap{max-width:940px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+header.top b{font-size:16px}
+h1,h2,h3,p{margin:0}
+.hero{background:var(--soft);border-radius:18px;padding:22px 26px;margin-bottom:18px;display:grid;gap:8px}
+.hero small{color:var(--muted);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 clamp(30px,5vw,46px)/1.15 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:clamp(16px,3vw,28px);margin-bottom:16px;display:grid;gap:16px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2{font:700 clamp(21px,3vw,26px)/1.25 var(--display)}
+h2 .num{color:var(--muted);margin-right:6px}
+.directions{color:var(--muted)}
+.han{font-family:var(--han)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);padding:8px 14px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.reset{color:var(--bad)}
+.reset.armed{background:var(--bad);color:var(--surface);border-color:var(--bad);font-weight:650}
+.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:650}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.feedback{min-height:24px;font-weight:600}
+.feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
+input[type=text],textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+textarea{resize:vertical;min-height:80px}
+.d-row textarea{min-height:64px}
+input.zh,textarea.zh{font-family:var(--han);font-size:20px}
+.ok-field{border-color:var(--ok)!important;background:var(--ok-bg)!important}
+.bad-field{border-color:var(--bad)!important;background:var(--bad-bg)!important}
+
+/* Word search */
+.ws-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.ws{display:grid;gap:3px;width:100%;max-width:480px;touch-action:none;user-select:none;-webkit-user-select:none}
+.ws-cell{aspect-ratio:1;display:grid;place-items:center;font:500 clamp(18px,4.6vw,30px)/1 var(--han);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);padding:0;cursor:pointer}
+.ws-cell.anchor{outline:3px solid var(--focus);outline-offset:-3px}
+.ws-cell.sel{background:var(--hl)}
+.ws-cell.found{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.ws-cell.nope{animation:nope .35s}
+@keyframes nope{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.ws-bank{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.ws-word{border:1px solid var(--word-bd);border-radius:10px;padding:6px 10px;background:var(--word-bg);display:grid;gap:1px;min-width:0}
+.ws-word .w{font:600 20px/1.2 var(--han)}
+.ws-word .gloss{font-size:13px;color:var(--muted)}
+.ws-word.found{border-color:var(--ok);background:var(--ok-bg)}
+.ws-word.found .w{color:var(--ok)}
+@media (max-width:700px){.ws-layout{grid-template-columns:1fr}}
+/* Crossword */
+.cw-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.grid-scroll{overflow-x:auto}
+.cw{display:grid;width:100%;max-width:560px;min-width:300px}
+.cw .cell{aspect-ratio:1;position:relative}
+.cw .cell.on{background:var(--surface);outline:1px solid var(--muted);outline-offset:-0.5px}
+.cw .cell .n{position:absolute;top:1px;left:2px;font-size:clamp(7px,1.3vw,10px);color:var(--muted);line-height:1;pointer-events:none}
+.cw input{width:100%;height:100%;border:0;background:transparent;text-align:center;font:600 clamp(13px,2.6vw,20px)/1 var(--body);color:var(--fg);text-transform:lowercase;padding:0;caret-color:transparent;border-radius:0}
+.cw input:focus{outline:none}
+.cw .cell.inword{background:var(--hl-word)}
+.cw .cell.cur{background:var(--hl)}
+.cw .cell.ok input{color:var(--ok)} .cw .cell.bad{background:var(--bad-bg)} .cw .cell.bad input{color:var(--bad)}
+.clues{display:grid;gap:14px}
+.clues h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.clues ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.clue{width:100%;text-align:left;border:1px solid transparent;background:none;padding:5px 8px;display:flex;gap:8px}
+.clue b{min-width:1.4em;font-variant-numeric:tabular-nums}
+.clue.active{background:var(--hl-word);border-color:var(--line)}
+.clue.done{color:var(--ok)}
+.clue em{font-style:normal;color:var(--muted)}
+
+/* Grammar */
+.q{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q-label{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q-label .tag{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.point{color:var(--muted);font-size:14px;margin-left:auto;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted)}
+.choices{display:grid;gap:6px}
+.choice{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.choice.ok-field,.choice.bad-field{border-width:2px}
+.model{font-size:15px;color:var(--muted)}
+.model.hint{color:var(--fg);background:var(--hl);border-radius:8px;padding:8px 12px}
+.model.hint b{color:var(--accent)}
+.model.ok{color:var(--ok);font-weight:600}
+.model.answer{color:var(--bad);font-weight:600}
+.model.answer .key{font-family:var(--han);font-size:19px;color:var(--fg)}
+.choice.right{border:2px dashed var(--ok)}
+
+/* Unscramble */
+.us-item{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.us-item:first-of-type{border-top:0;padding-top:0}
+.slot{min-height:58px;border:2px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg)}
+.slot:empty::before{content:"Tap the words below in order";color:var(--muted);font-size:14px;padding-left:4px}
+.slot.ok-field{border-style:solid} .slot.bad-field{border-style:solid}
+.bank{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}
+.bank:empty{display:none}
+.tile{font-family:var(--han);font-size:22px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);box-shadow:0 2px 0 var(--line)}
+.tile.punct{min-width:42px;text-align:center}
+.hint{color:var(--muted);font-size:15px}
+
+/* Dictation */
+.dict{display:grid;gap:10px}
+.d-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.a-group{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:6px}
+.a-group:not(:first-child){margin-top:14px}
+.a-label{font-weight:700}
+.a-group audio{flex:1 1 240px;min-width:0;max-width:100%;height:40px}
+.d-row .idx{font:700 20px var(--display);width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.play{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center}
+.play svg{width:16px;height:16px;fill:currentColor}
+.play.playing{background:var(--accent);color:var(--accent-fg)}
+.audio-links{display:flex;gap:10px;flex-wrap:wrap}
+.audio-links a{color:var(--accent);font-weight:600}
+.d-pts{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.d-status{grid-column:2 / span 2;font-size:14px;color:var(--muted);margin-top:-4px}
+.d-status.ok{color:var(--ok);font-weight:600}.d-status.bad{color:var(--bad);font-weight:600}
+.model,.d-status,.key,.rc-writing{-webkit-user-select:none;user-select:none}
+.nopaste-tip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bad);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.d-status .key{font-family:var(--han);font-size:19px;color:var(--fg);font-weight:600}
+.zh[readonly]{opacity:.9;cursor:default}
+.pts-note{font-weight:600}
+.format-note{background:var(--soft);border-radius:12px;padding:12px 16px;display:grid;gap:6px}
+.format-note b{font-weight:700}
+.words-note{background:var(--word-bg);border:1px solid var(--word-bd)}
+.words-note table{width:auto;border-collapse:collapse}
+.words-note td{border:0;padding:3px 18px 3px 0;text-align:left!important;vertical-align:baseline}
+.words-note .w{font:600 22px/1.3 var(--han)}
+.words-note .py{font-weight:600}
+.words-note .en{color:var(--muted)}
+.format-note .ex{font-family:var(--han);font-size:20px;font-weight:600;color:var(--fg)}
+.format-note .ex-row{display:flex;flex-wrap:wrap;gap:8px 28px}
+.marked{font-family:var(--han);font-size:19px;letter-spacing:.04em}
+.marked .r{color:var(--ok)} .marked .w{color:var(--bad);text-decoration:underline wavy}
+
+/* Finish */
+#receipt{border:2px solid var(--ok);background:var(--ok-bg)}
+#receipt h2{font-size:clamp(26px,4vw,34px)}
+.rc-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.rc-id{min-width:0;display:grid;gap:4px}
+.rc-lesson{font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rc-name{font:700 clamp(36px,7vw,56px)/1.1 var(--display);color:var(--name);overflow-wrap:anywhere}
+.seal{width:clamp(120px,24vw,160px);height:auto;flex:none;transform:rotate(-10deg)}
+.seal .ring{fill:none;stroke:var(--seal)} .seal text{fill:var(--seal)} .seal .st{fill:var(--star)}
+@media (prefers-reduced-motion:no-preference){.seal{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}}
+@keyframes stamp{from{transform:rotate(-10deg) scale(1.8);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+#receipt .total td{font:700 clamp(30px,6vw,44px)/1.2 var(--display);color:var(--total);padding-top:12px}
+#receipt .total td:first-child{font-size:clamp(20px,3.5vw,26px);vertical-align:middle}
+.rc-canvas{font-weight:700;font-size:18px}
+.wr-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.wr-fig{margin:0;display:grid;gap:6px}
+.wr-fig img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wr-side{display:grid;gap:10px;min-width:0}
+.wr-side textarea{min-height:220px}
+.wr-bank{display:flex;flex-wrap:wrap;gap:6px}
+.wr-bank b{width:100%;font-size:14px}
+.wr-bank span{font:500 17px/1.3 var(--han);background:var(--word-bg);border:1px solid var(--word-bd);border-radius:8px;padding:3px 9px}
+.passage{font-size:20px;line-height:2.3;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.passage p{margin:0 0 6px}
+.passage .indent{text-indent:2em}
+.blank-wrap{white-space:nowrap}
+.blank-wrap sup{font:600 12px var(--body);color:var(--muted);margin-right:2px}
+input.blank{display:inline-block;width:auto;min-width:3.5em;padding:1px 6px;font-size:19px;line-height:1.5;vertical-align:baseline}
+.blank-fb{display:grid;gap:6px}
+.passage .en{display:block;font:italic 15px/1.5 var(--body);color:var(--muted);margin:-4px 0 8px}
+.passage .sp{font-weight:700;color:var(--accent)}
+.blank-fb .model[hidden]{display:none}
+.q-ask{font-weight:600;margin:4px 0 0}
+.q-imgs{display:flex;flex-wrap:wrap;gap:10px}
+.q-imgs img{width:min(320px,100%);height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wr-task{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.wr-task:first-child{border-top:0;padding-top:0}
+.wr-task h3{font:700 18px/1.3 var(--display);margin:0}
+.wr-task-grid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:start}
+.wr-task-grid img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wr-task-grid label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.wr-task-grid textarea{min-height:150px}
+@media (max-width:760px){.wr-task-grid{grid-template-columns:1fr}}
+.rc-task{margin-top:6px}
+.rc-writing{white-space:pre-wrap;font:18px/1.6 var(--han);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+@media (max-width:700px){.wr-layout{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px 4px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td:last-child,th:last-child{text-align:right}
+.total td{font-weight:700;border-bottom:0}
+@media (max-width:700px){.cw-layout{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<div class="wrap">
+  <header class="top"><b>Ms. Zhu’s Mandarin Classroom · 祝老师</b><span>Lesson 2 · Dialogue 1</span></header>
+
+  <section class="hero">
+    <small>Self-Assessment</small>
+    <h1>Lesson 2 Dialogue 1 <span class="han">家庭</span></h1>
+    <p>Work through every part. Use <b>Check</b> to see how you did and fix mistakes. When you finish, enter your name and screenshot your completion card for Canvas.</p>
+    <div class="points" id="pointPills"></div>
+  </section>
+
+  <!-- 1 Crossword -->
+  <section class="card" id="sec-cw">
+    <div class="card-head"><h2><span class="num">1</span>Crossword</h2><span class="pill" id="pill-crossword"></span></div>
+    <p class="directions">Complete the crossword using <b>Pinyin</b> (no tone marks). Tap a clue or a box to start typing. Tap the same box again to switch between across and down.</p>
+    <div class="cw-layout">
+      <div class="grid-scroll"><div class="cw" id="cw" role="grid" aria-label="Crossword puzzle"></div></div>
+      <div class="clues">
+        <div><h3>Across</h3><ol id="clues-across"></ol></div>
+        <div><h3>Down</h3><ol id="clues-down"></ol></div>
+      </div>
+    </div>
+    <div class="row"><button class="primary" id="cwCheck">Check crossword</button><button type="button" class="reset" id="cwReset">Reset crossword</button></div>
+    <p class="feedback" id="cwFb" aria-live="polite"></p>
+  </section>
+
+  <!-- 1 Word search (lessons that use it instead of a crossword) -->
+  <section class="card" id="sec-ws" hidden>
+    <div class="card-head"><h2><span class="num">1</span>Word Search</h2><span class="pill" id="pill-ws"></span></div>
+    <p class="directions">Find every word from the word bank. Tap the first character, then the last one, or drag across the word. Words go across, down or diagonally. For a one-character word, tap the same box twice. When you find a word, its pinyin and meaning appear so you can review.</p>
+    <div class="ws-layout">
+      <div class="ws" id="ws" aria-label="Word search grid"></div>
+      <div class="ws-bank" id="wsBank" aria-label="Word bank"></div>
+    </div>
+    <div class="row"><button type="button" class="reset" id="wsReset">Reset word search</button></div>
+    <p class="feedback" id="wsFb" aria-live="polite"></p>
+  </section>
+
+  <!-- 2 Unscramble -->
+  <section class="card" id="sec-us">
+    <div class="card-head"><h2><span class="num">2</span>Unscramble</h2><span class="pill" id="pill-unscramble"></span></div>
+    <p class="directions">Tap the words in the right order to build each sentence. Tap a word in your sentence to send it back.</p>
+    <div id="unscramble"></div>
+    <div class="row"><button class="primary" id="usCheck">Check sentences</button><button type="button" class="reset" id="usReset">Reset unscramble</button></div>
+    <p class="feedback" id="usFb" aria-live="polite"></p>
+  </section>
+
+  <!-- 3 Grammar -->
+  <section class="card" id="sec-gr">
+    <div class="card-head"><h2><span class="num">3</span>Grammar</h2><span class="pill" id="pill-grammar"></span></div>
+    <p class="directions">Answer each question. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistake to earn the points.</p>
+    <div id="grammar"></div>
+    <div class="row"><button class="primary" id="grCheck">Check grammar</button><button type="button" class="reset" id="grReset">Reset grammar</button></div>
+    <p class="feedback" id="grFb" aria-live="polite"></p>
+  </section>
+
+  <!-- Reading (only when the lesson has it) -->
+  <section class="card" id="sec-rd" hidden>
+    <div class="card-head"><h2><span class="num"></span><span id="rdTitle">Reading</span></h2><span class="pill" id="pill-reading"></span></div>
+    <p class="directions" id="rdDir">Read and answer each question in Chinese. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistake to earn the points.</p>
+    <div id="reading"></div>
+    <div class="row"><button class="primary" id="rdCheck">Check reading</button><button type="button" class="reset" id="rdReset">Reset reading</button></div>
+    <p class="feedback" id="rdFb" aria-live="polite"></p>
+  </section>
+
+  <!-- Writing (teacher-graded; only when the lesson has it) -->
+  <section class="card" id="sec-wr" hidden>
+    <div class="card-head"><h2><span class="num"></span>Writing</h2><span class="pill" id="pill-wr"></span></div>
+    <p class="directions" id="wrPrompt"></p>
+    <div class="wr-layout">
+      <figure class="wr-fig" id="wrFig" hidden><img id="wrImg" alt=""><figcaption class="note" id="wrCap"></figcaption></figure>
+      <div class="wr-side">
+        <div class="wr-bank" id="wrBank" hidden></div>
+        <label for="wr-text" class="note">Your note (in Chinese characters)</label>
+        <textarea class="zh" id="wr-text" placeholder="Type your note here"></textarea>
+        <p class="note" id="wrCount"></p>
+      </div>
+    </div>
+    <div id="wrTasks" class="dict" hidden></div>
+    <p class="note">Ms. Zhu grades this part. Your writing appears on your completion card.</p>
+    <div class="row"><button type="button" class="reset" id="wrReset">Reset writing</button></div>
+    <p class="feedback" id="wrFb" aria-live="polite"></p>
+  </section>
+
+  <!-- 4 Dictation -->
+  <section class="card" id="sec-di">
+    <div class="card-head"><h2><span class="num">4</span>Dictation</h2><span class="pill" id="pill-dictation"></span></div>
+    <p class="directions">Listen and type what you hear in Chinese characters. Accuracy counts. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistakes to earn the points.</p>
+    <p class="pts-note" id="diPts"></p>
+    <div class="format-note" id="diFormat" hidden></div>
+    <div class="format-note words-note" id="diWords" hidden></div>
+    <div class="audio-links" id="audioLinks"></div>
+    <div class="dict" id="dict"></div>
+    <div class="row"><span id="diCheckRow"><button class="primary" id="diCheck">Check dictation</button></span><button type="button" class="reset" id="diReset">Reset dictation</button></div>
+    <p class="feedback" id="diFb" aria-live="polite"></p>
+  </section>
+
+  <!-- Finish -->
+  <section class="card" id="finish">
+    <div class="card-head"><h2>Finish</h2></div>
+    <label for="student-name">Your name</label>
+    <input type="text" id="student-name" autocomplete="off" placeholder="First and last name">
+    <div class="row"><button class="primary" id="finishBtn">See my completion card</button><button type="button" class="reset" id="resetAll">Redo the whole self-assessment</button></div>
+    <p class="feedback" id="finFb" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="receipt" hidden aria-live="polite"></section>
+</div>
+
+<script>
+/* ============ LESSON DATA (generated) ============ */
+var CFG = {"id": "l2d1", "lesson": 2, "dialogue": 1, "zh": "家庭", "audio": [{"label": "Audio 1–8", "src": "audio/L2.11.mp3", "before": 0}, {"label": "Audio 9", "src": "audio/L2.12.mp3", "before": 8}], "dictation": [{"answer": "那是你的照片吗？", "points": 2}, {"answer": "这是我的照片。", "points": 2}, {"answer": "那个男学生是高文中。", "points": 2}, {"answer": "这个孩子是我的女儿。", "points": 2}, {"answer": "那个人是李友。", "points": 2}, {"answer": "那个男孩子是谁？", "points": 2}, {"answer": "那个女孩子姓什么？", "points": 2}, {"answer": "王先生没有弟弟。", "points": 2}, {"answer": "这是我的照片。这是我爸爸。这是我妈妈。她是我姐姐。她有一个女儿。", "points": 4, "long": true, "alt": ["这是我的照片。这是我爸爸。这是我妈妈。他是我姐姐。他有一个女儿。"]}], "cw": {"rows": 11, "cols": 10, "words": [{"n": 2, "dir": "across", "r": 1, "c": 0, "ans": "ta", "clue": "pr: him; he"}, {"n": 4, "dir": "across", "r": 4, "c": 0, "ans": "mei", "clue": "adv: not"}, {"n": 5, "dir": "across", "r": 4, "c": 6, "ans": "erzi", "clue": "n: son"}, {"n": 8, "dir": "across", "r": 6, "c": 1, "ans": "zhaopian", "clue": "n: picture; photo"}, {"n": 9, "dir": "across", "r": 7, "c": 1, "ans": "haizi", "clue": "n: child"}, {"n": 1, "dir": "down", "r": 0, "c": 1, "ans": "gaowenzhong", "clue": "a personal name"}, {"n": 3, "dir": "down", "r": 2, "c": 6, "ans": "jiejie", "clue": "n: elder sister"}, {"n": 6, "dir": "down", "r": 5, "c": 3, "ans": "na", "clue": "pr: that"}, {"n": 7, "dir": "down", "r": 5, "c": 7, "ans": "mama", "clue": "n: mother; mom"}, {"n": 10, "dir": "down", "r": 7, "c": 4, "ans": "zhe", "clue": "pr: this"}]}, "grammar": [{"id": "g1a", "tag": "的", "label": "Translate: Li You’s dad", "type": "text", "pts": 3, "accept": ["李友的爸爸", "李友爸爸"], "hint": "Owner + 的 + noun: 李友 + 的 + 爸爸.", "model": "李友的爸爸"}, {"id": "g1b", "tag": "的", "label": "Translate: my daughter", "type": "text", "pts": 3, "accept": ["我的女儿", "我女儿"], "hint": "Pronoun + (的) + family member: 我 + 的 + 女儿. With close family, 的 can be left out.", "model": "我的女儿 / 我女儿"}, {"id": "g1c", "tag": "的", "label": "Translate: Wang Peng’s teacher", "type": "text", "pts": 3, "accept": ["王朋的老师"], "hint": "Owner + 的 + noun: 王朋 + 的 + 老师.", "model": "王朋的老师"}, {"id": "g2a", "tag": "个", "label": "Translate: a person", "type": "text", "pts": 3, "accept": ["一个人"], "hint": "Number + measure word + noun: 一 + 个 + 人.", "model": "一个人"}, {"id": "g2b", "tag": "个", "label": "Translate: a teacher", "type": "text", "pts": 3, "accept": ["一个老师", "一位老师"], "hint": "Number + measure word + noun: 一 + 个 + 老师.", "model": "一个老师"}, {"id": "g2c", "tag": "个", "label": "Translate: this child", "type": "text", "pts": 3, "accept": ["这个孩子", "这个小孩", "这个小孩子", "这个小孩儿"], "hint": "这 (this) also needs a measure word before the noun: 这 + 个 + 孩子.", "model": "这个孩子"}, {"id": "g2d", "tag": "个", "label": "Translate: that male student", "type": "text", "pts": 3, "accept": ["那个男学生", "那个男生", "那个男同学"], "hint": "那 + 个 + 男 + 学生: that + measure word + male + student.", "model": "那个男学生"}, {"id": "g3", "tag": "Question pronouns", "label": "List the question pronouns you have learned so far (type them in Chinese characters).", "type": "en", "pts": 3, "groups": [["什么"], ["谁"]], "placeholder": "Type in Chinese characters", "hint": "How do you say “what?” (你叫___名字？) and “who?” (他是___？)", "model": "什么、谁"}, {"id": "g4a", "tag": "有", "label": "What is 有 negated with? (Type the Chinese character.)", "type": "text", "pts": 2, "accept": ["没", "没有"], "placeholder": "Type in Chinese characters", "hint": "有 is NOT negated with 不. 我 ___ 有姐姐。", "model": "没 (没有)"}, {"id": "g4b", "tag": "有", "label": "Make up a sentence with 有 (or 没有).", "type": "open", "pts": 3, "must": "有", "mustMsg": "Your sentence needs 有 with a word before and after it, like 我有一个姐姐。", "note": "Example: 我有一个姐姐。 / 我没有弟弟。", "hint": "Person + 有 / 没有 + thing or family member.", "model": "我有一个姐姐。"}], "unscramble": [{"tiles": ["你", "的", "吗", "照片", "那是", "？"], "hint": "Is that your photo?", "accept": ["那是你的照片吗？"], "pts": 2}, {"tiles": ["这个", "女孩子", "谁", "是", "？"], "hint": "Who is this girl?", "accept": ["这个女孩子是谁？"], "pts": 2}, {"tiles": ["你", "大哥", "有", "吗", "？", "女儿"], "hint": "Does your eldest brother have a daughter?", "accept": ["你大哥有女儿吗？"], "pts": 2}, {"tiles": ["？", "他", "谁", "是"], "hint": "Who is he?", "accept": ["他是谁？"], "pts": 2}, {"tiles": ["李", "那是", "的", "友", "照片", "。"], "hint": "That is Li You’s photo.", "accept": ["那是李友的照片。"], "pts": 2}]};
+/* ================================================= */
+var AUDIO_GROUPS=CFG.audio, DICTATION=CFG.dictation;
+function sum(a,f){ return a.reduce(function(t,x){ return t+f(x); },0); }
+if (!CFG.cw) CFG.cw={rows:0,cols:0,words:[]};
+var P1_NAME = CFG.ws ? "Word search" : "Crossword";
+var CW_MAX = CFG.ws ? CFG.ws.points : (CFG.cw.points || CFG.cw.words.length), US_MAX=sum(CFG.unscramble,function(x){return x.pts||2;}), RD_MAX=sum(CFG.reading||[],function(x){return x.pts;}), GR_MAX=sum(CFG.grammar,function(x){return x.pts;}), DI_MAX=sum(CFG.dictation,function(x){return x.points;});
+var CN_DIGIT={"零":0,"〇":0,"○":0,"一":1,"二":2,"两":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};
+function cnToNum(t){
+  if (/^\d+$/.test(t)) return +t;
+  if (!t) return NaN;
+  if (t.indexOf("十")<0){ var n=""; for (var i=0;i<t.length;i++){ if(CN_DIGIT[t[i]]===undefined) return NaN; n+=CN_DIGIT[t[i]]; } return +n; }
+  var p=t.split("十"); var tens=p[0]===""?1:CN_DIGIT[p[0]], ones=p[1]===""?0:CN_DIGIT[p[1]];
+  if (tens===undefined||ones===undefined||p.length>2) return NaN; return tens*10+ones;
+}
+function checkToday(v){
+  var m=v.match(/^(.+?)年(.+?)月(.+?)[号號日](?:(?:星期|礼拜|周)(.))?$/); if(!m) return false;
+  var d=new Date(), wk=["日","一","二","三","四","五","六"][d.getDay()];
+  if (cnToNum(m[1])!==d.getFullYear() || cnToNum(m[2])!==d.getMonth()+1 || cnToNum(m[3])!==d.getDate()) return false;
+  if (m[4] && !(m[4]===wk || (wk==="日" && m[4]==="天"))) return false;
+  return true;
+}
+
+var STORE = "zhu-sa-"+CFG.id+"-v1";
+var saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e) { saved = {}; }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(collect())); } catch(e) {} }
+var $ = function(id){ return document.getElementById(id); };
+function norm(s){ return (s||"").replace(/[\s，。？！、,.?!:：;；“”"'‘’…·\-—]/g,"").replace(/您/g,"你").trim(); }
+var normStrict = function(s){ return (s||"").replace(/[\s，。？！、,.?!:：;；“”"'‘’…·\-—]/g,"").trim(); };
+
+/* ---------- No copy / paste (teacher rule: answers must be typed) ---------- */
+(function(){
+  var tipT=null;
+  function tip(msg){ var d=document.querySelector(".nopaste-tip"); if(!d){ d=document.createElement("div"); d.className="nopaste-tip"; d.setAttribute("role","status"); document.body.appendChild(d); }
+    d.textContent=msg; d.hidden=false; clearTimeout(tipT); tipT=setTimeout(function(){ d.hidden=true; },2500); }
+  function isField(el){ return el && (el.tagName==="INPUT"||el.tagName==="TEXTAREA"); }
+  ["paste","drop"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(isField(e.target)){ e.preventDefault(); tip("Pasting is turned off. Please type your answer."); } },true); });
+  document.addEventListener("beforeinput",function(e){ if(isField(e.target) && (e.inputType==="insertFromPaste"||e.inputType==="insertFromDrop"||e.inputType==="insertFromPasteAsQuotation")){ e.preventDefault(); tip("Pasting is turned off. Please type your answer."); } },true);
+  ["copy","cut"].forEach(function(ev){ document.addEventListener(ev,function(e){ e.preventDefault(); tip("Copying is turned off. Please type your answer."); },true); });
+  document.addEventListener("dragstart",function(e){ if(!isField(e.target)) e.preventDefault(); },true);
+})();
+
+/* ---------- 1. Crossword ---------- */
+var ROWS=CFG.cw.rows, COLS=CFG.cw.cols;
+var WORDS = CFG.cw.words;
+var cells = {}; // "r,c" -> {ans, words:[], num, el, input}
+WORDS.forEach(function(w, wi){
+  w.cells = [];
+  for (var i=0;i<w.ans.length;i++){
+    var r = w.r + (w.dir==="down"?i:0), c = w.c + (w.dir==="across"?i:0), k=r+","+c;
+    cells[k] = cells[k] || {r:r,c:c,ans:w.ans[i],words:{}};
+    cells[k].words[w.dir] = wi;
+    w.cells.push(k);
+  }
+  cells[w.cells[0]].num = w.n;
+});
+var cw = $("cw"), cur = {k:null, dir:"across"};
+cw.style.gridTemplateColumns="repeat("+COLS+",1fr)";
+for (var r=0;r<ROWS;r++) for (var c=0;c<COLS;c++){
+  var d = document.createElement("div"); d.className="cell"; var k=r+","+c;
+  if (cells[k]){
+    d.classList.add("on");
+    if (cells[k].num) { var s=document.createElement("span"); s.className="n"; s.textContent=cells[k].num; d.appendChild(s); }
+    var inp=document.createElement("input"); inp.type="text"; inp.maxLength=2; inp.id="cw-"+r+"-"+c;
+    inp.setAttribute("autocomplete","off"); inp.setAttribute("autocapitalize","off"); inp.setAttribute("spellcheck","false");
+    inp.setAttribute("aria-label","Row "+(r+1)+" column "+(c+1));
+    inp.dataset.k=k; d.appendChild(inp);
+    cells[k].el=d; cells[k].input=inp;
+  }
+  cw.appendChild(d);
+}
+function wordAt(k, dir){ return cells[k] && cells[k].words[dir]!==undefined ? WORDS[cells[k].words[dir]] : null; }
+function paint(){
+  Object.keys(cells).forEach(function(k){ cells[k].el.classList.remove("cur","inword"); });
+  document.querySelectorAll(".clue").forEach(function(b){ b.classList.remove("active"); });
+  if (!cur.k) return;
+  var w = wordAt(cur.k, cur.dir);
+  if (w){ w.cells.forEach(function(k){ cells[k].el.classList.add("inword"); });
+    var b=document.querySelector('.clue[data-w="'+WORDS.indexOf(w)+'"]'); if(b) b.classList.add("active"); }
+  cells[cur.k].el.classList.add("cur");
+}
+function focusCell(k, dir){
+  if (dir) cur.dir=dir;
+  if (!wordAt(k, cur.dir)) cur.dir = cur.dir==="across"?"down":"across";
+  cur.k=k; cells[k].input.focus(); paint();
+}
+function step(k, delta){
+  var w = wordAt(k, cur.dir); if (!w) return null;
+  var i = w.cells.indexOf(k)+delta; return (i>=0 && i<w.cells.length) ? w.cells[i] : null;
+}
+var clickedK=null;
+cw.addEventListener("mousedown", function(e){ var t=e.target.closest("input"); if(t) clickedK=t.dataset.k; });
+cw.addEventListener("click", function(e){
+  var t=e.target.closest("input"); if(!t) return; var k=t.dataset.k;
+  if (cur.k===k && clickedK===k && wordAt(k,"across") && wordAt(k,"down") && e.detail>0 && t._wasFocused){ cur.dir = cur.dir==="across"?"down":"across"; }
+  focusCell(k); t._wasFocused=true;
+});
+cw.addEventListener("focusin", function(e){ var t=e.target.closest("input"); if(!t) return; if(cur.k!==t.dataset.k){ cur.k=t.dataset.k; if(!wordAt(cur.k,cur.dir)) cur.dir=cur.dir==="across"?"down":"across"; paint(); } });
+cw.addEventListener("focusout", function(e){ var t=e.target.closest("input"); if(t) setTimeout(function(){ t._wasFocused = (document.activeElement===t); },0); });
+cw.addEventListener("input", function(e){
+  var t=e.target; var v=(t.value||"").replace(/[^a-zA-ZüÜvV]/g,"").slice(-1).toLowerCase();
+  if (v==="v") v="ü";
+  t.value=v; clearMarks(t.dataset.k);
+  if (v){ var n=step(t.dataset.k,1); if(n) focusCell(n); }
+  save();
+});
+cw.addEventListener("keydown", function(e){
+  var t=e.target.closest("input"); if(!t) return; var k=t.dataset.k, p=k.split(",").map(Number);
+  var moves={ArrowLeft:[0,-1,"across"],ArrowRight:[0,1,"across"],ArrowUp:[-1,0,"down"],ArrowDown:[1,0,"down"]};
+  if (e.key==="Backspace" && !t.value){ e.preventDefault(); var b=step(k,-1); if(b){ cells[b].input.value=""; clearMarks(b); focusCell(b); save(); } return; }
+  if (moves[e.key]){ e.preventDefault(); var m=moves[e.key];
+    if (cur.dir!==m[2] && wordAt(k,m[2])) { cur.dir=m[2]; paint(); return; }
+    var r=p[0]+m[0], c=p[1]+m[1];
+    while(r>=0&&r<ROWS&&c>=0&&c<COLS){ if(cells[r+","+c]){ focusCell(r+","+c, m[2]); return; } r+=m[0]; c+=m[1]; }
+    return; }
+  if (e.key==="Tab"){ return; }
+  if (e.key===" "){ e.preventDefault(); if(wordAt(k,cur.dir==="across"?"down":"across")){ cur.dir=cur.dir==="across"?"down":"across"; paint(); } }
+});
+function clearMarks(k){ cells[k].el.classList.remove("ok","bad"); }
+["across","down"].forEach(function(dir){
+  var ol=$("clues-"+dir);
+  WORDS.forEach(function(w,wi){ if(w.dir!==dir) return;
+    var li=document.createElement("li"), b=document.createElement("button");
+    b.className="clue"; b.dataset.w=wi; b.innerHTML="<b>"+w.n+"</b><span>"+w.clue.replace(/^(\w+):/,"<em>$1:</em>")+" <em>("+w.ans.length+")</em></span>";
+    b.addEventListener("click", function(){ var first=w.cells.find(function(k){ return !cells[k].input.value; })||w.cells[0]; focusCell(first, w.dir); });
+    li.appendChild(b); ol.appendChild(li);
+  });
+});
+function p1Score(){ return CFG.ws ? wsScore() : cwScore(); }
+function cwWords(){
+  var n=0; WORDS.forEach(function(w){ if(w.cells.every(function(k){ return cells[k].input.value===cells[k].ans; })) n++; }); return n;
+}
+function cwScore(){ return WORDS.length ? Math.round(cwWords()/WORDS.length*CW_MAX*2)/2 : 0;
+}
+$("cwCheck").addEventListener("click", function(){
+  var filled=0;
+  Object.keys(cells).forEach(function(k){ var x=cells[k]; x.el.classList.remove("ok","bad"); if(x.input.value){ filled++; x.el.classList.add(x.input.value===x.ans?"ok":"bad"); } });
+  var s=cwScore(), nw=cwWords(), NW=WORDS.length;
+  WORDS.forEach(function(w,wi){ var b=document.querySelector('.clue[data-w="'+wi+'"]'); b.classList.toggle("done", w.cells.every(function(k){ return cells[k].input.value===cells[k].ans; })); });
+  var fb=$("cwFb"); fb.className="feedback "+(nw===NW?"ok":"bad");
+  fb.textContent = nw===NW ? "All "+NW+" words are correct. "+CW_MAX+" / "+CW_MAX : nw+" of "+NW+" words correct ("+s+" / "+CW_MAX+" points). Red letters need another look.";
+  checked.cw=true; save();
+});
+
+
+/* ---------- 1b. Word search ---------- */
+var WS=CFG.ws, wsFound=[];
+function wsScore(){ return WS ? Math.round(wsFound.length/WS.words.length*WS.points*2)/2 : 0; }
+function resetWS(){ wsFound.length=0; wsAnchor=null; wsPaint(); $("wsFb").textContent=""; }
+var wsAnchor=null;
+if (WS){
+  $("sec-cw").hidden=true; $("sec-ws").hidden=false;
+  if (saved.ws && saved.ws.length) wsFound=saved.ws;
+  var N=WS.grid.length, M=WS.grid[0].length, wsEl=$("ws");
+  wsEl.style.gridTemplateColumns="repeat("+M+",1fr)";
+  WS.grid.forEach(function(row,r){ Array.from(row).forEach(function(ch,c){
+    var b=document.createElement("button"); b.type="button"; b.className="ws-cell"; b.textContent=ch; b.dataset.r=r; b.dataset.c=c; b.id="ws-"+r+"-"+c; wsEl.appendChild(b); }); });
+  WS.words.forEach(function(w,i){ var d=document.createElement("div"); d.className="ws-word"; d.id="wsw-"+i;
+    d.innerHTML='<span class="w">'+w.w+'</span><span class="gloss" hidden>'+w.py+' · '+w.en+'</span>'; $("wsBank").appendChild(d); });
+  var cellAt=function(el){ el=el&&el.closest&&el.closest(".ws-cell"); return el?[+el.dataset.r,+el.dataset.c]:null; };
+  var line=function(a,b){ var dr=b[0]-a[0], dc=b[1]-a[1];
+    if (!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))) return null;
+    var n=Math.max(Math.abs(dr),Math.abs(dc)), sr=Math.sign(dr), sc=Math.sign(dc), out=[];
+    for (var i=0;i<=n;i++) out.push([a[0]+sr*i,a[1]+sc*i]); return out; };
+  var preview=function(path){ document.querySelectorAll(".ws-cell.sel").forEach(function(x){x.classList.remove("sel");}); (path||[]).forEach(function(p){ $("ws-"+p[0]+"-"+p[1]).classList.add("sel"); }); };
+  var tryPath=function(path){
+    preview(null);
+    if (!path){ return false; }
+    var str=path.map(function(p){ return WS.grid[p[0]][p[1]]; }).join(""), rev=Array.from(str).reverse().join("");
+    var idx=WS.words.findIndex(function(w,i){ return !wsFound.some(function(f){return f.w===i;}) && (w.w===str||w.w===rev); });
+    var fb=$("wsFb");
+    if (idx<0){
+      var dup=WS.words.findIndex(function(w){ return w.w===str||w.w===rev; });
+      path.forEach(function(p){ var e=$("ws-"+p[0]+"-"+p[1]); e.classList.remove("nope"); void e.offsetWidth; e.classList.add("nope"); });
+      fb.className="feedback bad"; fb.textContent = dup>=0 ? "You already found "+WS.words[dup].w+"." : str+" isn’t in the word bank. Keep looking!";
+      return false; }
+    wsFound.push({w:idx,cells:path}); wsPaint();
+    var w=WS.words[idx]; fb.className="feedback ok";
+    fb.textContent = wsFound.length===WS.words.length ? "You found all "+WS.words.length+" words! "+wsScore()+" / "+WS.points : "Found "+w.w+" ("+w.py+", "+w.en+"). "+wsFound.length+" of "+WS.words.length+" words.";
+    save(); return true; };
+  var drag=null;
+  wsEl.addEventListener("pointerdown", function(e){ var p=cellAt(e.target); if(!p) return; e.preventDefault(); drag={start:p,last:p,moved:false}; });
+  wsEl.addEventListener("pointermove", function(e){ if(!drag) return; var p=cellAt(document.elementFromPoint(e.clientX,e.clientY)); if(!p) return;
+    if (p[0]!==drag.last[0]||p[1]!==drag.last[1]){ drag.last=p; drag.moved = (p[0]!==drag.start[0]||p[1]!==drag.start[1]); preview(drag.moved?line(drag.start,p):null); } });
+  var endDrag=function(e){ if(!drag) return; var d=drag; drag=null;
+    if (d.moved){ setAnchor(null); tryPath(line(d.start,d.last)); return; }
+    var p=d.start;
+    if (!wsAnchor){ setAnchor(p); return; }
+    var a=wsAnchor; setAnchor(null);
+    tryPath(a[0]===p[0]&&a[1]===p[1] ? [p] : line(a,p)); };
+  wsEl.addEventListener("pointerup", endDrag);
+  wsEl.addEventListener("pointercancel", function(){ drag=null; preview(null); });
+  wsEl.addEventListener("keydown", function(e){ if(e.key!=="Enter"&&e.key!==" ") return; var p=cellAt(e.target); if(!p) return; e.preventDefault();
+    if (!wsAnchor){ setAnchor(p); return; } var a=wsAnchor; setAnchor(null); tryPath(a[0]===p[0]&&a[1]===p[1]?[p]:line(a,p)); });
+  function setAnchor(p){ wsAnchor=p; document.querySelectorAll(".ws-cell.anchor").forEach(function(x){x.classList.remove("anchor");}); if(p){ $("ws-"+p[0]+"-"+p[1]).classList.add("anchor"); var fb=$("wsFb"); fb.className="feedback"; fb.textContent="Now tap the last character of the word (or the same box again for a one-character word)."; } }
+}
+function wsPaint(){
+  if (!WS) return;
+  document.querySelectorAll(".ws-cell").forEach(function(x){ x.classList.remove("found","anchor","sel"); });
+  WS.words.forEach(function(_,i){ var d=$("wsw-"+i); d.classList.remove("found"); d.querySelector(".gloss").hidden=true; });
+  wsFound.forEach(function(f){ f.cells.forEach(function(p){ $("ws-"+p[0]+"-"+p[1]).classList.add("found"); }); var d=$("wsw-"+f.w); d.classList.add("found"); d.querySelector(".gloss").hidden=false; });
+}
+wsPaint();
+
+/* ---------- 2. Grammar ---------- */
+var READING = CFG.reading || [];
+CFG.grammar.forEach(function(q){ q._sec="gr"; }); READING.forEach(function(q){ q._sec="rd"; });
+var GRAMMAR = CFG.grammar.concat(READING);
+var grBox=$("grammar"), rdBox=$("reading");
+if (READING.length) $("sec-rd").hidden=false; if (CFG.readingTitle) $("rdTitle").textContent=CFG.readingTitle; if (CFG.readingIntro) $("rdDir").innerHTML=CFG.readingIntro; if (CFG.readingBtn){ $("rdCheck").textContent="Check "+CFG.readingBtn; $("rdReset").textContent="Reset "+CFG.readingBtn; }
+var _secIdx={gr:0,rd:0};
+GRAMMAR.forEach(function(q){ if (q._sec==="rd" && CFG.passage) return; var i=_secIdx[q._sec]++;
+  var d=document.createElement("div"); d.className="q"; d.id="q-"+q.id;
+  var html='<div class="q-label"><span class="tag han">'+q.tag+'</span><span class="point">'+q.pts+' pts</span></div><label for="'+q.id+'"><b>'+(i+1)+'.</b> <span class="han">'+q.label+'</span></label>';
+  if (q.type==="mc"){
+    html='<div class="q-label"><span class="tag han">'+q.tag+'</span><span class="point">'+q.pts+' pts</span></div><p><b>'+(i+1)+'.</b> <span class="han">'+q.label+'</span></p><div class="choices" role="radiogroup">';
+    q.choices.forEach(function(ch,ci){ html+='<label class="choice" id="'+q.id+'-c'+ci+'"><input type="radio" name="'+q.id+'" id="'+q.id+'-r'+ci+'" value="'+ci+'"> '+ch+'</label>'; });
+    html+='</div>';
+  } else {
+    html+='<input type="text" class="zh" id="'+q.id+'" autocomplete="off" placeholder="'+(q.placeholder||(q.type==="en"?"Type in English":"Type in Chinese characters"))+'">';
+    if (q.note) html+='<p class="note han">'+q.note+'</p>';
+  }
+  if (q.images){ var lab=html.indexOf('</label>')>=0?'</label>':'</p>'; var k=html.indexOf(lab)+lab.length;
+    html=html.slice(0,k)+'<div class="q-imgs">'+q.images.map(function(src){ return '<img src="'+src+'" alt="'+(q.imgAlt||"")+'">'; }).join("")+'</div>'+(q.ask?'<p class="q-ask han">'+q.ask+'</p>':'')+html.slice(k); }
+  html+='<p class="model" id="'+q.id+'-model" hidden></p>';
+  d.innerHTML=html; (q._sec==="rd"?rdBox:grBox).appendChild(d);
+});
+if (CFG.passage){
+  var ph='<div class="passage han">'+CFG.passage.replace(/\[\[(\d+)\]\]/g,function(_,n){ var q=READING[+n-1];
+    return '<span class="blank-wrap"><sup>'+n+'</sup><input type="text" class="zh blank" id="'+q.id+'" autocomplete="off" aria-label="Blank '+n+'" style="width:'+(Array.from(q.model||"").length+2.2)+'em"></span>'; })+'</div>';
+  ph+='<div class="blank-fb">'+READING.map(function(q,i){ q.blankLabel="Blank "+(i+1)+":"; return '<p class="model" id="'+q.id+'-model" hidden></p>'; }).join("")+'</div>';
+  rdBox.innerHTML=ph;
+}
+function _clearField(e){ var t=e.target; t.classList.remove("ok-field","bad-field"); var c=t.closest(".choices"); if(c) c.querySelectorAll(".choice").forEach(function(x){x.classList.remove("ok-field","bad-field");}); save(); }
+grBox.addEventListener("input",_clearField); rdBox.addEventListener("input",_clearField);
+function grItem(q){
+  if (q.type==="text"){ var v=norm($(q.id).value); return {ans:$(q.id).value.trim(), ok: q.accept.some(function(a){ return norm(a)===v; })}; }
+  if (q.type==="mc"){ var sel=document.querySelector('input[name="'+q.id+'"]:checked'); return {ans: sel? q.choices[+sel.value] : "", ok: !!sel && +sel.value===q.correct, sel: sel? +sel.value : -1}; }
+  var raw=$(q.id).value.trim(), v=normStrict(raw);
+  if (q.type==="date") return {ans:raw, ok:checkToday(v)};
+  if (q.type==="en"){ var lo=" "+raw.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ")+" "; return {ans:raw, ok: !!raw && q.groups.every(function(g){ return g.some(function(alt){ return lo.indexOf(alt)>=0; }); })}; }
+  var hasHan=/[一-鿿]/.test(v), w=q.must, at=v.indexOf(w);
+  var okish = hasHan && at>=0 && (q.mustPos==="any" ? v.length>w.length : (at>0 && at+w.length<v.length));
+  return {ans:raw, ok:okish, open:true};
+}
+function secScore(sec){ var s=0; GRAMMAR.forEach(function(q){ if(q._sec===sec && grItem(q).ok) s+=q.pts; }); return s; }
+function grScore(){ return secScore("gr"); }
+function rdScore(){ return secScore("rd"); }
+var GR_TRIES=4;
+var grState = (saved.grState && typeof saved.grState==="object") ? saved.grState : {};
+function grSt(q){ return grState[q.id] || (grState[q.id]={tries:0,done:null}); }
+function todayZh(){ var d=new Date(); return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"号，星期"+["天","一","二","三","四","五","六"][d.getDay()]; }
+function grAnswer(q){ if(q.type==="mc") return q.choices[q.correct]; if(q.type==="date") return todayZh(); return q.model||""; }
+function grLock(q, on){
+  if (q.type==="mc") document.querySelectorAll('input[name="'+q.id+'"]').forEach(function(r){ r.disabled=on; });
+  else $(q.id).readOnly=on;
+}
+function grPaint(q){ grPaint0(q); if (q.blankLabel){ var m=$(q.id+"-model"); if(!m.hidden) m.innerHTML='<b class="bl">'+q.blankLabel+'</b> '+m.innerHTML; } }
+function grPaint0(q){
+  var st=grSt(q), m=$(q.id+"-model"), r=grItem(q);
+  m.className="model"; m.hidden=true; m.innerHTML="";
+  if (q.type==="mc") document.querySelectorAll('#q-'+q.id+' .choice').forEach(function(x){x.classList.remove("ok-field","bad-field","right");});
+  else $(q.id).classList.remove("ok-field","bad-field");
+  var mark=function(ok){ if(q.type==="mc"){ if(r.sel>=0) $(q.id+"-c"+r.sel).classList.add(ok?"ok-field":"bad-field"); } else if(r.ans) $(q.id).classList.add(ok?"ok-field":"bad-field"); };
+  grLock(q, !!st.done);
+  if (st.done==="ok"){ mark(true); m.hidden=false; m.className="model ok"; m.textContent = q.type==="open" ? "Looks good! Ms. Zhu will review your sentence." : "Correct!"; return; }
+  if (st.done==="shown"){ mark(false); m.hidden=false; m.className="model answer";
+    m.innerHTML = (q.type==="open"||q.type==="date" ? "Example answer: " : "Correct answer: ")+'<span class="key">'+esc(grAnswer(q))+'</span>';
+    if (q.type==="mc") $(q.id+"-c"+q.correct).classList.add("right"); return; }
+  if (st.tries===1 || st.tries===2){ mark(false); m.hidden=false; m.className="model hint";
+    m.innerHTML='<b>Hint:</b> <span class="han">'+(q.hints ? q.hints[q.hints.length-1] : (q.hint||"Read the grammar point again."))+'</span><br><span class="note">'+(GR_TRIES-st.tries)+' tries left.</span>'; }
+  else if (st.tries>=3){ mark(false); m.hidden=false; m.className="model answer";
+    m.innerHTML=(q.type==="open"||q.type==="date" ? "Example answer: " : "Correct answer: ")+'<span class="key">'+esc(grAnswer(q))+'</span><br><span class="note">Read the correct answer and fix your mistake. Check one more time to earn the points.</span>';
+    if (q.type==="mc") $(q.id+"-c"+q.correct).classList.add("right"); }
+}
+function checkSec(sec, fbId, MAX, name){
+  GRAMMAR.forEach(function(q){ if (q._sec!==sec) return;
+    var st=grSt(q), r=grItem(q);
+    if (st.done) return;
+    if (q.type==="mc" ? r.sel<0 : !r.ans) return;
+    var sig=q.type==="mc"?String(r.sel):normStrict(r.ans);
+    if (!r.ok && st.tries>0 && st.last===sig) return;
+    st.last=sig;
+    if (r.ok) st.done="ok"; else { st.tries++; if (st.tries>=GR_TRIES) st.done="shown"; }
+    grPaint(q);
+  });
+  var s=secScore(sec), fb=$(fbId), all=GRAMMAR.every(function(q){ return q._sec!==sec || grSt(q).done; });
+  fb.className="feedback "+(s===MAX?"ok":"bad");
+  fb.textContent = s+" / "+MAX+" points. "+(s===MAX?"Great work!": all ? name+" finished. Review the correct answers." : "Read the hints, fix the red answers and check again.");
+  checked[sec]=true; save();
+}
+$("grCheck").addEventListener("click", function(){ checkSec("gr","grFb",GR_MAX,"Grammar"); });
+$("rdCheck").addEventListener("click", function(){ checkSec("rd","rdFb",RD_MAX,CFG.readingTitle||"Reading"); });
+
+/* ---------- 3. Unscramble ---------- */
+var UNSCRAMBLE = CFG.unscramble;
+var usState = (saved.us && saved.us.length===UNSCRAMBLE.length) ? saved.us : UNSCRAMBLE.map(function(){ return []; });
+var usBox=$("unscramble");
+function renderUs(i){
+  var it=UNSCRAMBLE[i], placed=usState[i], wrap=$("us-"+i), slot=wrap.querySelector(".slot"), bank=wrap.querySelector(".bank");
+  slot.innerHTML=""; bank.innerHTML="";
+  placed.forEach(function(ti,pos){ slot.appendChild(tileBtn(it.tiles[ti], function(){ placed.splice(pos,1); slot.classList.remove("ok-field","bad-field"); renderUs(i); save(); })); });
+  it.tiles.forEach(function(t,ti){ if(placed.indexOf(ti)>=0) return; bank.appendChild(tileBtn(t, function(){ placed.push(ti); slot.classList.remove("ok-field","bad-field"); renderUs(i); save(); })); });
+}
+function tileBtn(t, fn){ var b=document.createElement("button"); b.type="button"; b.className="tile"+(/^[，？。]$/.test(t)?" punct":""); b.textContent=t; b.addEventListener("click", fn); return b; }
+UNSCRAMBLE.forEach(function(it,i){
+  var d=document.createElement("div"); d.className="us-item"; d.id="us-"+i;
+  d.innerHTML='<div class="q-label"><b>'+(i+1)+'.</b><span class="hint">'+it.hint+'</span><span class="point">'+(it.pts||2)+' pts</span></div><div class="slot" aria-label="Your sentence"></div><div class="bank" aria-label="Word bank"></div><div class="row"><button type="button" class="us-reset">Reset</button></div>';
+  usBox.appendChild(d);
+  d.querySelector(".us-reset").addEventListener("click", function(){ usState[i]=[]; d.querySelector(".slot").classList.remove("ok-field","bad-field"); renderUs(i); save(); });
+  renderUs(i);
+});
+function usText(i){ return usState[i].map(function(ti){ return UNSCRAMBLE[i].tiles[ti]; }).join(""); }
+function usOk(i){ return usState[i].length===UNSCRAMBLE[i].tiles.length && UNSCRAMBLE[i].accept.indexOf(usText(i))>=0; }
+function usScore(){ var s=0; UNSCRAMBLE.forEach(function(_,i){ if(usOk(i)) s+=(UNSCRAMBLE[i].pts||2); }); return s; }
+$("usCheck").addEventListener("click", function(){
+  UNSCRAMBLE.forEach(function(it,i){ var slot=$("us-"+i).querySelector(".slot"); slot.classList.remove("ok-field","bad-field"); if(usState[i].length) slot.classList.add(usOk(i)?"ok-field":"bad-field"); });
+  var s=usScore(), fb=$("usFb"); fb.className="feedback "+(s===US_MAX?"ok":"bad");
+  fb.textContent = s+" / "+US_MAX+" points. "+(s===US_MAX?"Every sentence is in order!":"Use every word and punctuation tile. Fix the red sentences and check again.");
+  checked.us=true; save();
+});
+
+/* ---------- 4. Dictation ---------- */
+var graded = DICTATION.every(function(d){ return d.answer && d.answer.trim(); });
+$("audioLinks").hidden=true;
+(function(){ var parts=[], i=0;
+  while(i<DICTATION.length){ var j=i; while(j+1<DICTATION.length && DICTATION[j+1].points===DICTATION[i].points) j++;
+    var n=j-i+1, pts=DICTATION[i].points, lbl = n===1 ? "Item "+(i+1) : "Items "+(i+1)+"–"+(j+1);
+    parts.push(lbl+": "+pts+(pts===1?" point":" points")+(n>1?" each":"")+(DICTATION[i].long&&n===1?" (longer passage)":""));
+    i=j+1; }
+  $("diPts").textContent="Scoring: "+parts.join(" · ")+".";
+})();
+if (CFG.diWords && CFG.diWords.length){ var dw=$("diWords"); dw.hidden=false;
+  dw.innerHTML='<b>'+(CFG.diWordsTitle||"New words in this dictation (we haven’t learned them yet):")+'</b><table><tbody>'+CFG.diWords.map(function(x){ return '<tr><td class="w">'+x.w+'</td><td class="py">'+x.py+'</td><td class="en">'+x.en+'</td></tr>'; }).join("")+'</tbody></table>'; }
+if (CFG.diNote){ var dn=document.createElement("div"); dn.className="format-note words-note"; dn.innerHTML=CFG.diNote; $("diPts").after(dn); }
+if (CFG.diFormat){ var fm=$("diFormat"); fm.hidden=false; fm.innerHTML='<b>'+CFG.diFormat.title+'</b><div class="ex-row">'+CFG.diFormat.examples.map(function(x){ return '<span><span class="note">'+x[0]+'</span><br><span class="ex">'+x[1]+'</span></span>'; }).join("")+'</div>'; }
+DICTATION.forEach(function(d,i){
+  AUDIO_GROUPS.forEach(function(g){ if(g.before!==i) return;
+    var box=document.createElement("div"); box.className="a-group";
+    box.innerHTML='<span class="a-label">'+g.label+'</span>'+(g.src?'<audio controls preload="metadata" src="'+g.src+'"></audio>':'<span class="note">Audio coming soon</span>');
+    if (g.src) box.querySelector("audio").addEventListener("play", function(e){ document.querySelectorAll("#dict audio").forEach(function(a){ if(a!==e.target) a.pause(); }); });
+    $("dict").appendChild(box);
+  });
+  var row=document.createElement("div"); row.className="d-row";
+  row.innerHTML='<span class="idx">'+(i+1)+'</span>'+
+    (d.long||(d.answer||"").length>12?'<textarea class="zh" id="di-'+i+'" placeholder="Type what you hear"></textarea>':'<input type="text" class="zh" id="di-'+i+'" autocomplete="off" placeholder="Type what you hear">')+
+    '<span class="d-pts">'+d.points+' pts</span><p class="d-status" id="di-st-'+i+'" aria-live="polite"></p>';
+  $("dict").appendChild(row);
+});
+$("dict").addEventListener("input", function(e){ e.target.classList.remove("ok-field","bad-field"); save(); });
+var DI_TEACHER = !graded || !!CFG.diTeacher;
+if (graded && CFG.diTeacher){ document.querySelector("#sec-di .directions").innerHTML="Listen and type what you hear in Chinese characters. Accuracy counts. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistakes."; }
+if (graded && CFG.diTeacher){ var p0=document.createElement("p"); p0.className="note"; p0.textContent="Check your answer to practice. Ms. Zhu will grade this part. Your final answer appears on your completion card."; $("dict").after(p0); }
+if (!graded){ $("diCheckRow").hidden=true; var p=document.createElement("p"); p.className="note"; p.textContent="Ms. Zhu will grade this part. Your answers appear on your completion card."; $("dict").after(p); }
+function editDist(ans, key){
+  var a=[...normStrict(ans)], k=[...normStrict(key)];
+  var prev=[], cur2=[], i, j;
+  for (j=0;j<=a.length;j++) prev[j]=j;
+  for (i=1;i<=k.length;i++){ cur2=[i]; for (j=1;j<=a.length;j++){ cur2[j]=Math.min(prev[j]+1, cur2[j-1]+1, prev[j-1]+(k[i-1]===a[j-1]?0:1)); } prev=cur2; }
+  return prev[a.length];
+}
+function charScore(ans, key){
+  var a=[...normStrict(ans)], k=[...normStrict(key)]; if(!k.length) return 0;
+  /* edit distance, so one missing character doesn't shift everything after it */
+  var prev=[], cur2=[], i, j;
+  for (j=0;j<=a.length;j++) prev[j]=j;
+  for (i=1;i<=k.length;i++){ cur2=[i]; for (j=1;j<=a.length;j++){ cur2[j]=Math.min(prev[j]+1, cur2[j-1]+1, prev[j-1]+(k[i-1]===a[j-1]?0:1)); } prev=cur2; }
+  return Math.max(0, 1 - prev[a.length]/k.length);
+}
+function diScore(){ if(!graded) return null; var s=0; DICTATION.forEach(function(d,i){ if (d.tolerance!=null){ s+= diRight(i) ? d.points : 0; return; } s+=Math.max.apply(null,diKeys(d).map(function(k){ return charScore($("di-"+i).value,k); }))*d.points; }); return Math.round(s*2)/2; }
+var MAX_TRIES=3; var diLast=[];
+var diTries = (saved.diTries && saved.diTries.length===DICTATION.length) ? saved.diTries : DICTATION.map(function(){ return 0; });
+function diKeys(d){ return [d.answer].concat(d.alt||[]); }
+function diMistakes(i){ var v=$("di-"+i).value; return Math.min.apply(null, diKeys(DICTATION[i]).map(function(k){ return editDist(v,k); })); }
+function diRight(i){ var d=DICTATION[i]; if (d.tolerance!=null) return !!normStrict($("di-"+i).value) && diMistakes(i)<=d.tolerance; var v=normStrict($("di-"+i).value); return diKeys(d).some(function(k){ return v===normStrict(k); }); }
+function diDone(i){ return diTries[i]>0 && (diRight(i) || diTries[i]>MAX_TRIES); }
+function diPaint(i){
+  var el=$("di-"+i), st=$("di-st-"+i), d=DICTATION[i];
+  el.classList.remove("ok-field","bad-field"); st.className="d-status"; st.innerHTML="";
+  if (!diTries[i]) return;
+  if (diRight(i)){ el.classList.add("ok-field"); el.readOnly=true; st.className="d-status ok"; var mk = d.tolerance!=null ? diMistakes(i) : 0;
+    if (mk>0){ st.innerHTML=(diTries[i]>MAX_TRIES ? "Corrected! " : "")+"Only "+mk+(mk===1?" mistake":" mistakes")+" — full credit! Check the correct answer: <span class=\"key\">"+esc(d.answer)+"</span>"; return; }
+    st.textContent = diTries[i]>MAX_TRIES ? (CFG.diTeacher?"Corrected!":"Corrected! You earned full points.") : "Correct!"; return; }
+  el.classList.add("bad-field");
+  var tol = d.tolerance!=null ? " You have "+diMistakes(i)+" mistakes; "+d.tolerance+" or fewer earns full credit." : "";
+  if (diTries[i]>MAX_TRIES){ el.readOnly=true; st.className="d-status bad"; st.innerHTML=(d.tolerance!=null?'Still '+diMistakes(i)+' mistakes — no points. ':'Not corrected. ')+'Correct answer: <span class="key">'+esc(d.answer)+'</span>'; }
+  else if (diTries[i]===MAX_TRIES){ st.className="d-status bad"; st.innerHTML='Correct answer: <span class="key">'+esc(d.answer)+'</span><br>Read the correct answer and fix your mistakes. Check one more time'+(CFG.diTeacher?'.':' to earn the points.')+tol; }
+  else { var left=MAX_TRIES-diTries[i]; st.className="d-status bad"; var nm=diMistakes(i); st.innerHTML="<b>Hint:</b> "+nm+(nm===1?" character is":" characters are")+" wrong, missing or extra. Listen again and fix "+(nm===1?"it":"them")+"."+tol+" "+(MAX_TRIES+1-diTries[i])+" tries left."; }
+}
+$("diCheck").addEventListener("click", function(){
+  DICTATION.forEach(function(d,i){
+    if ($("di-"+i).readOnly) return;
+    if (!$("di-"+i).value.trim()) return;
+    var dsig=normStrict($("di-"+i).value); if (!diRight(i) && diTries[i]>0 && diLast[i]===dsig) return; diLast[i]=dsig; diTries[i]++; diPaint(i);
+  });
+  var s=diScore(), fb=$("diFb"), all=DICTATION.every(function(_,i){ return diDone(i); });
+  fb.className="feedback "+(s===DI_MAX?"ok":"bad");
+  if (CFG.diTeacher){ fb.className="feedback "+(DICTATION.every(function(_,i){ return diRight(i); })?"ok":"bad"); fb.textContent = DICTATION.every(function(_,i){ return diRight(i); }) ? "Every character is correct! Ms. Zhu will grade this part." : all ? "Dictation finished. Ms. Zhu will grade this part." : "Fix the red boxes and check again."; if (all) $("diCheck").disabled=true; checked.di=true; save(); return; }
+  fb.textContent=s+" / "+DI_MAX+" points. "+(s===DI_MAX?(DICTATION.every(function(_,i){ return diMistakes(i)===0; })?"Every character is correct!":"Full credit!"): all ? "Dictation finished." : "Fix the red boxes and check again.");
+  if (all) $("diCheck").disabled=true;
+  checked.di=true; save();
+});
+
+/* ---------- Writing ---------- */
+if (CFG.writing){ var W=CFG.writing; $("sec-wr").hidden=false; $("wrPrompt").innerHTML=W.prompt;
+  if (W.image){ $("wrFig").hidden=false; $("wrImg").src=W.image; $("wrImg").alt=W.alt||"Map"; $("wrCap").textContent=W.caption||""; }
+  if (W.placeholder) $("wr-text").placeholder=W.placeholder; if (W.label) document.querySelector('label[for="wr-text"]').textContent=W.label;
+  if (W.bank && W.bank.length){ $("wrBank").hidden=false; $("wrBank").innerHTML='<b>Useful words</b>'+W.bank.map(function(w){ return '<span>'+w+'</span>'; }).join(""); }
+}
+var WR_TASKS = (CFG.writing && CFG.writing.tasks) || [];
+if (WR_TASKS.length){
+  document.querySelector("#sec-wr .wr-layout").hidden=true; $("wrTasks").hidden=false;
+  $("wrTasks").innerHTML = WR_TASKS.map(function(t,i){ return '<div class="wr-task"><h3>'+t.title+'</h3><div class="wr-task-grid">'+
+    (t.image?'<img src="'+t.image+'" alt="'+(t.alt||t.title)+'">':'<span></span>')+
+    '<label>'+(CFG.writing.listLabel||"List of words")+'<textarea class="zh" id="wrt-'+i+'-l" placeholder="'+(CFG.writing.listHint||"At least 3 words")+'"></textarea></label>'+
+    '<label>'+(CFG.writing.parLabel||"Paragraph")+'<textarea class="zh" id="wrt-'+i+'-p" placeholder="'+(CFG.writing.parHint||"At least 4 sentences")+'"></textarea><span class="note" id="wrt-'+i+'-c"></span></label>'+
+    '</div></div>'; }).join("");
+}
+function wrTaskCount(i){ var v=$("wrt-"+i+"-p").value||""; var s=(v.match(/[。！？!?.]+/g)||[]).length; if (v.trim() && !/[。！？!?.]\s*$/.test(v.trim())) s++;
+  var w=($("wrt-"+i+"-l").value||"").split(/[\s,，、;；]+/).filter(function(x){ return x.trim(); }).length;
+  $("wrt-"+i+"-c").textContent=w+" words listed · "+s+" sentences"; }
+function wrCount(){ var n=(($("wr-text").value||"").match(/[一-鿿]/g)||[]).length; $("wrCount").textContent=n+" Chinese characters"+(CFG.writing&&CFG.writing.minChars?" (aim for at least "+CFG.writing.minChars+")":"");
+  WR_TASKS.forEach(function(_,i){ wrTaskCount(i); }); }
+$("wr-text").addEventListener("input", function(){ wrCount(); save(); });
+$("wrTasks").addEventListener("input", function(){ wrCount(); save(); });
+function wrText(){ if (!WR_TASKS.length) return esc($("wr-text").value.trim())||"(blank)";
+  return WR_TASKS.map(function(t,i){ return '<div class="rc-task"><b>'+t.title+'</b><br>Words: '+(esc($("wrt-"+i+"-l").value.trim())||"(blank)")+'<br>'+(esc($("wrt-"+i+"-p").value.trim())||"(blank)")+'</div>'; }).join(""); }
+function resetWR(){ $("wr-text").value=""; WR_TASKS.forEach(function(_,i){ $("wrt-"+i+"-l").value=""; $("wrt-"+i+"-p").value=""; }); wrCount(); $("wrFb").textContent=""; }
+
+/* ---------- Points, save/restore, finish ---------- */
+var checked = saved.checked || {};
+var HAS_P1 = !!(CFG.ws || CFG.cw.words.length), WR_MAX = CFG.writing ? CFG.writing.points : 0;
+if (!HAS_P1){ $("sec-cw").hidden=true; $("sec-ws").hidden=true; }
+if (!UNSCRAMBLE.length) $("sec-us").hidden=true;
+if (!DICTATION.length) $("sec-di").hidden=true;
+$("pill-crossword").textContent=CW_MAX+" points"; $("pill-ws").textContent=CW_MAX+" points"; $("pill-unscramble").textContent=US_MAX+" points"; $("pill-grammar").textContent=GR_MAX+" points"; $("pill-reading").textContent=RD_MAX+" points"; $("pill-dictation").textContent=DI_MAX+" points"; $("pill-wr").textContent=WR_MAX+" points";
+function partList(){ var p=[];
+  if (HAS_P1) p.push({name:P1_NAME, max:CW_MAX, score:function(){ return p1Score(); }});
+  if (UNSCRAMBLE.length) p.push({name:"Unscramble", max:US_MAX, score:usScore});
+  p.push({name:"Grammar", max:GR_MAX, score:grScore});
+  if (READING.length) p.push({name:CFG.readingTitle||"Reading", max:RD_MAX, score:rdScore});
+  if (CFG.writing) p.push({name:"Writing", max:WR_MAX, teacher:true});
+  if (DICTATION.length) p.push({name:"Dictation", max:DI_MAX, score:diScore, teacher:DI_TEACHER});
+  return p; }
+var PARTS=partList(), ALL_MAX=PARTS.reduce(function(t,x){ return t+x.max; },0);
+$("pointPills").innerHTML = PARTS.map(function(x){ return x.name+' '+x.max; }).concat(['Total '+ALL_MAX]).map(function(t){ return '<span class="pill">'+t+'</span>'; }).join("");
+(function(){ var n=0; document.querySelectorAll("section.card").forEach(function(sec){ var num=sec.querySelector("h2 .num"); if(!num) return; if(sec.hidden){ return; } num.textContent=++n; }); })();
+function collect(){
+  var o={cw:{},gr:{},di:[],us:usState,name:$("student-name").value,checked:checked};
+  Object.keys(cells).forEach(function(k){ if(cells[k].input.value) o.cw[k]=cells[k].input.value; });
+  GRAMMAR.forEach(function(q){ if(q.type==="mc"){ var s=document.querySelector('input[name="'+q.id+'"]:checked'); o.gr[q.id]=s?+s.value:-1; } else o.gr[q.id]=$(q.id).value; });
+  DICTATION.forEach(function(_,i){ o.di[i]=$("di-"+i).value; });
+  o.diTries=diTries; o.ws=wsFound; o.grState=grState; o.wr=$("wr-text").value; o.wrt=WR_TASKS.map(function(_,i){ return [$("wrt-"+i+"-l").value,$("wrt-"+i+"-p").value]; });
+  return o;
+}
+(function restore(){
+  if (saved.cw) Object.keys(saved.cw).forEach(function(k){ if(cells[k]) cells[k].input.value=saved.cw[k]; });
+  if (saved.gr) GRAMMAR.forEach(function(q){ var v=saved.gr[q.id]; if(v===undefined) return; if(q.type==="mc"){ if(v>=0) $(q.id+"-r"+v).checked=true; } else $(q.id).value=v; });
+  GRAMMAR.forEach(grPaint);
+  if (saved.di) DICTATION.forEach(function(_,i){ if(saved.di[i]) $("di-"+i).value=saved.di[i]; });
+  if (saved.name) $("student-name").value=saved.name;
+  if (saved.wr) $("wr-text").value=saved.wr;
+  if (saved.wrt) saved.wrt.forEach(function(v,i){ if($("wrt-"+i+"-l")){ $("wrt-"+i+"-l").value=v[0]||""; $("wrt-"+i+"-p").value=v[1]||""; } });
+  wrCount();
+  if (graded){ DICTATION.forEach(function(_,i){ diPaint(i); }); if (DICTATION.every(function(_,i){ return diDone(i); })) $("diCheck").disabled=true; }
+})();
+$("student-name").addEventListener("input", save);
+
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+$("finishBtn").addEventListener("click", function(){
+  var name=$("student-name").value.trim(), fb=$("finFb");
+  if (!name){ fb.className="feedback bad"; fb.textContent="Enter your name first."; $("student-name").focus(); return; }
+  fb.textContent="";
+  var SEAL='<svg class="seal" viewBox="0 0 160 160" role="img" aria-label="很好! Great job!">'+
+    '<circle class="ring" cx="80" cy="80" r="62" stroke-width="7"/><circle class="ring" cx="80" cy="80" r="52" stroke-width="2"/>'+
+    '<text x="80" y="97" text-anchor="middle" style="font:700 48px PingFang SC,Hiragino Sans GB,Noto Sans SC,Microsoft YaHei,sans-serif">很好</text>'+
+    '<path class="st" d="M80 28l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L80 52.1l-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5z" transform="translate(0,-14) scale(1)"/>'+
+    '<path class="st" d="M24 22l3 6.2 6.8 1-4.9 4.8 1.2 6.8L24 37.6l-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/>'+
+    '<path class="st" d="M140 122l3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z"/>'+
+    '</svg>';
+  var auto=0, maxAuto=0, pending=false, rows="";
+  PARTS.forEach(function(x,i){ var lbl=(i+1)+" · "+x.name;
+    if (x.teacher){ pending=true; rows+='<tr><td>'+lbl+'</td><td>Teacher grades / '+x.max+'</td></tr>'; }
+    else { var sc=x.score(); auto+=sc; maxAuto+=x.max; rows+='<tr><td>'+lbl+'</td><td>'+sc+' / '+x.max+'</td></tr>'; } });
+  var html = '<div class="rc-top"><div class="rc-id"><span class="rc-lesson">Lesson '+CFG.lesson+' Dialogue '+CFG.dialogue+' Self-Assessment</span>'+
+    '<span class="rc-name">'+esc(name)+'</span></div>'+SEAL+'</div>'+
+    '<table><thead><tr><th>Part</th><th>Score</th></tr></thead><tbody>'+
+    rows+
+    '<tr class="total"><td>'+(pending?'Total so far':'Total')+'</td><td>'+auto+' / '+maxAuto+'</td></tr></tbody></table>'+
+    (CFG.writing ? '<div><p><b>My writing</b></p><div class="rc-writing">'+wrText()+'</div></div>' : '')+
+    (DICTATION.length && DI_TEACHER ? '<div><p><b>My dictation</b></p><div class="rc-writing">'+DICTATION.map(function(_,i){ return (DICTATION.length>1?(i+1)+'. ':'')+(esc($("di-"+i).value.trim())||'(blank)'); }).join('<br>')+'</div></div>' : '')+
+    '<p class="rc-canvas">Take a screenshot of this card and upload it to Canvas.</p>';
+  var rc=$("receipt"); rc.innerHTML=html; rc.hidden=false; rc.scrollIntoView({behavior:"smooth",block:"start"});
+  save();
+});
+/* ---------- Reset buttons ---------- */
+function resetCW(){ Object.keys(cells).forEach(function(k){ cells[k].input.value=""; clearMarks(k); }); document.querySelectorAll(".clue").forEach(function(b){b.classList.remove("done");}); $("cwFb").textContent=""; delete checked.cw; }
+function resetUS(){ UNSCRAMBLE.forEach(function(_,i){ usState[i].length=0; $("us-"+i).querySelector(".slot").classList.remove("ok-field","bad-field"); renderUs(i); }); $("usFb").textContent=""; delete checked.us; }
+function resetSec(sec){
+  GRAMMAR.forEach(function(q){ if (q._sec!==sec) return;
+    if (q.type==="mc"){ document.querySelectorAll('input[name="'+q.id+'"]').forEach(function(r){ r.checked=false; }); document.querySelectorAll('#q-'+q.id+' .choice').forEach(function(x){x.classList.remove("ok-field","bad-field");}); }
+    else { $(q.id).value=""; $(q.id).classList.remove("ok-field","bad-field"); }
+    grState[q.id]={tries:0,done:null}; grPaint(q);
+  });
+  delete checked[sec];
+}
+function resetGR(){ resetSec("gr"); $("grFb").textContent=""; }
+function resetRD(){ resetSec("rd"); $("rdFb").textContent=""; }
+function resetDI(){
+  document.querySelectorAll("#dict audio").forEach(function(a){ a.pause(); try{ a.currentTime=0; }catch(e){} });
+  DICTATION.forEach(function(_,i){ var el=$("di-"+i); el.value=""; el.readOnly=false; diTries[i]=0; diPaint(i); });
+  $("diCheck").disabled=false; $("diFb").textContent=""; delete checked.di;
+}
+function confirmReset(btn, fn, doneMsg){
+  var label=btn.textContent, timer=null;
+  btn.addEventListener("click", function(){
+    if (!btn.classList.contains("armed")){ btn.classList.add("armed"); btn.textContent="Tap again to erase"; timer=setTimeout(function(){ btn.classList.remove("armed"); btn.textContent=label; },4000); return; }
+    clearTimeout(timer); btn.classList.remove("armed"); btn.textContent=label;
+    fn(); $("receipt").hidden=true; save();
+    if (doneMsg){ var fb=$(doneMsg[0]); fb.className="feedback ok"; fb.textContent=doneMsg[1]; }
+  });
+}
+confirmReset($("cwReset"), resetCW, ["cwFb","Crossword reset. Try it again!"]);
+confirmReset($("wsReset"), resetWS, ["wsFb","Word search reset. Try it again!"]);
+confirmReset($("usReset"), resetUS, ["usFb","Unscramble reset. Try it again!"]);
+confirmReset($("grReset"), resetGR, ["grFb","Grammar reset. Try it again!"]);
+confirmReset($("rdReset"), resetRD, ["rdFb","Reading reset. Try it again!"]);
+confirmReset($("diReset"), resetDI, ["diFb","Dictation reset. You have 3 new tries for each item."]);
+confirmReset($("wrReset"), resetWR, ["wrFb","Writing cleared."]);
+confirmReset($("resetAll"), function(){ resetCW(); if (CFG.ws) resetWS(); resetUS(); resetGR(); resetRD(); resetDI(); resetWR(); $("finFb").textContent=""; window.scrollTo({top:0,behavior:"smooth"}); }, null);
+</script>
+</body></html>
