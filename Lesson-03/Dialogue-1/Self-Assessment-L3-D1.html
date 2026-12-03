@@ -189,6 +189,30 @@ input.blank{display:inline-block;width:auto;min-width:3.5em;padding:1px 6px;font
 .passage .en{display:block;font:italic 15px/1.5 var(--body);color:var(--muted);margin:-4px 0 8px}
 .passage .sp{font-weight:700;color:var(--accent)}
 .blank-fb .model[hidden]{display:none}
+
+/* Chat-style writing (phone mock) */
+.chat{max-width:420px;margin:0 auto;border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 6px 24px rgba(0,0,0,.08);overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.chat-top .av{width:38px;height:38px}
+.chat-top b{display:block;font-size:16px}
+.chat-top small{color:var(--muted);font-size:12px}
+.chat-body{display:flex;flex-direction:column;gap:10px;padding:16px 14px 18px}
+.chat-row{display:flex;align-items:flex-end;gap:8px}
+.chat-row.me{justify-content:flex-end}
+.av{flex:none;width:32px;height:32px;border-radius:50%;background:#5b8def;color:#fff;display:grid;place-items:center;font:700 13px var(--body)}
+.bub{max-width:78%;padding:9px 13px;border-radius:18px;font:18px/1.45 var(--han)}
+.chat-row.them .bub{background:#e9e9eb;color:#111;border-bottom-left-radius:6px}
+.chat-row.me .bub{background:#2f8cf5;color:#fff;border-bottom-right-radius:6px}
+.chat-row.me .reply{width:78%;min-height:58px;border-radius:18px;border-bottom-right-radius:6px;border:2px dashed #2f8cf5;background:#eaf3ff;color:#0b2f5c;font:18px/1.45 var(--han);padding:9px 13px;resize:vertical}
+.chat-row.me .reply::placeholder{color:#5c7fa8}
+.picchat{max-width:560px;margin:0 auto;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;line-height:0}
+.picchat img{display:block;width:100%;height:auto}
+.pc-row{background:#fff;line-height:1.45}
+.pc-col{border-left:1px solid #b1b1b1;border-right:1px solid #c9c9cd;display:flex;justify-content:flex-end;padding:4px 2.5% 6px;box-sizing:border-box}
+.pc-col .reply{width:82%;min-height:56px;border-radius:16px;border-bottom-right-radius:5px;border:2px dashed #2f8cf5;background:#eaf3ff;color:#0b2f5c;font:16px/1.4 var(--han);padding:7px 11px;resize:vertical}
+.pc-col .reply::placeholder{color:#5c7fa8}
+.chat-pic{max-width:420px;margin:0 auto;width:100%}
+.chat-seen{align-self:center;font-size:12px;color:var(--muted);background:var(--bg);border-radius:999px;padding:2px 10px}
 .q-ask{font-weight:600;margin:4px 0 0}
 .q-imgs{display:flex;flex-wrap:wrap;gap:10px}
 .q-imgs img{width:min(320px,100%);height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -268,6 +292,14 @@ td:last-child,th:last-child{text-align:right}
   </section>
 
   <!-- Reading (only when the lesson has it) -->
+  <section class="card" id="sec-x" hidden>
+    <div class="card-head"><h2><span class="num"></span><span id="xTitle">Extra</span></h2><span class="pill" id="pill-x"></span></div>
+    <p class="directions" id="xDir">Answer each question. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistake to earn the points.</p>
+    <div id="extra"></div>
+    <div class="row"><button class="primary" id="xCheck">Check answers</button><button type="button" class="reset" id="xReset">Reset</button></div>
+    <p class="feedback" id="xFb" aria-live="polite"></p>
+  </section>
+
   <section class="card" id="sec-rd" hidden>
     <div class="card-head"><h2><span class="num"></span><span id="rdTitle">Reading</span></h2><span class="pill" id="pill-reading"></span></div>
     <p class="directions" id="rdDir">Read and answer each question in Chinese. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistake to earn the points.</p>
@@ -322,13 +354,13 @@ td:last-child,th:last-child{text-align:right}
 
 <script>
 /* ============ LESSON DATA (generated) ============ */
-var CFG = {"id": "l3d1", "lesson": 3, "dialogue": 1, "zh": "时间", "audio": [{"label": "Audio 1–9", "src": "audio/L3.11.mp3", "before": 0}], "diFormat": {"title": "Write dates and times in this format:", "examples": [["Date", "2025年3月17号，星期一"], ["Time", "晚上9:30"]]}, "dictation": [{"answer": "2019年7月26号，星期五", "points": 2, "long": false}, {"answer": "9月12号是星期几？", "points": 2, "long": false}, {"answer": "2:05", "points": 2, "long": false}, {"answer": "11:45", "points": 2, "long": false}, {"answer": "晚上8:05", "points": 2, "long": false}, {"answer": "你今年多大？", "points": 2, "long": false}, {"answer": "今天晚上我请你和你妹妹吃美国菜，怎么样？", "points": 2, "long": true}, {"answer": "你哥哥是老师还是学生？", "points": 2, "long": false}, {"answer": "他姓高还是姓王？", "points": 2, "long": false}], "cw": {"rows": 9, "cols": 15, "words": [{"n": 3, "dir": "across", "r": 2, "c": 0, "ans": "xiexie", "clue": "v: to thank"}, {"n": 6, "dir": "across", "r": 3, "c": 11, "ans": "chi", "clue": "v: to eat"}, {"n": 7, "dir": "across", "r": 5, "c": 6, "ans": "wanshang", "clue": "t/n: evening; night"}, {"n": 8, "dir": "across", "r": 6, "c": 8, "ans": "yingguo", "clue": "n: Britain; England"}, {"n": 9, "dir": "across", "r": 8, "c": 11, "ans": "tian", "clue": "n: day"}, {"n": 1, "dir": "down", "r": 0, "c": 1, "ans": "shier", "clue": "nu: twelve"}, {"n": 2, "dir": "down", "r": 1, "c": 4, "ans": "jiuyue", "clue": "n: September"}, {"n": 4, "dir": "down", "r": 2, "c": 8, "ans": "dian", "clue": "m: o’clock"}, {"n": 5, "dir": "down", "r": 2, "c": 12, "ans": "shengri", "clue": "n: birthday"}, {"n": 10, "dir": "down", "r": 7, "c": 13, "ans": "da", "clue": "adj: big; old"}]}, "grammar": [{"id": "g1", "tag": "Counting", "label": "Count from 0 to 10 in Chinese characters.", "type": "text", "pts": 3, "accept": ["零一二三四五六七八九十", "〇一二三四五六七八九十"], "placeholder": "零 一 二 …", "hint": "Zero is 零. Ten is 十. Type all eleven numbers in order.", "model": "零一二三四五六七八九十"}, {"id": "g2a", "tag": "Dates", "label": "What is the word order for dates?", "type": "mc", "pts": 2, "choices": ["Day of the week → day → month → year", "Month → day → year", "Year → month → day → day of the week", "Day → month → year"], "correct": 2, "hint": "Chinese dates go from the biggest unit to the smallest."}, {"id": "g2b", "tag": "Dates", "label": "Write today’s date and year in Chinese (you may add the day of the week).", "type": "date", "pts": 2, "placeholder": "____年____月____号", "hint": "Follow this order: ____年____月____号，星期____ (e.g. 2025年3月17号，星期一)."}, {"id": "g3a", "tag": "Telling time", "label": "Translate: 7:10", "type": "text", "pts": 3, "accept": ["七点十分", "七点十"], "hint": "Use 点 for the hour and 分 for the minutes.", "model": "七点十分"}, {"id": "g3b", "tag": "Telling time", "label": "Translate: 2:15", "type": "text", "pts": 3, "accept": ["两点十五分", "两点十五", "两点一刻"], "hint": "Use 点 for the hour. 2 o’clock is 两点. 15 minutes can be 十五分 or 一刻.", "model": "两点十五分 / 两点一刻"}, {"id": "g3c", "tag": "Telling time", "label": "Translate: 9:45", "type": "text", "pts": 3, "accept": ["九点四十五分", "九点四十五", "九点三刻"], "hint": "45 minutes can be 四十五分 or 三刻 (three quarters).", "model": "九点四十五分 / 九点三刻"}, {"id": "g3d", "tag": "Telling time", "label": "Translate: 12:30", "type": "text", "pts": 3, "accept": ["十二点半", "十二点三十分", "十二点三十"], "hint": "30 minutes can be 半 (half) or 三十分.", "model": "十二点半 / 十二点三十分"}, {"id": "g3e", "tag": "Telling time", "label": "Translate: 2:05", "type": "text", "pts": 3, "accept": ["两点零五分", "两点零五"], "note": "Remember: add 零 before a single-digit number of minutes.", "hint": "2 o’clock is 两点. Add 零 before a single-digit number of minutes.", "model": "两点零五分"}, {"id": "g3f", "tag": "Telling time", "label": "Translate: 4:02", "type": "text", "pts": 3, "accept": ["四点零二分", "四点零二"], "hint": "Add 零 before a single-digit number of minutes.", "model": "四点零二分"}, {"id": "g4a", "tag": "的", "label": "What does 的 mean?", "type": "mc", "pts": 2, "choices": ["It shows possession, like ’s or “of”", "It turns a sentence into a question", "It means “also”", "It means “to be”"], "correct": 0, "hint": "Think of 我的书 (my book) and 老师的名字 (the teacher’s name)."}, {"id": "g4b", "tag": "的", "label": "When can 的 be omitted?", "type": "mc", "pts": 2, "choices": ["Whenever the sentence is a question", "After a pronoun, before a close relative or relationship (我妈妈)", "Before any job title (他医生)", "It can never be omitted"], "correct": 1, "hint": "Compare 我妈妈 with 我的书. Which one is a close relationship?"}, {"id": "g4c", "tag": "的", "label": "Translate: his doctor", "type": "text", "pts": 3, "accept": ["他的医生"], "hint": "Owner + 的 + noun: 他 + 的 + 医生.", "model": "他的医生"}, {"id": "g4d", "tag": "的", "label": "Translate: my mom", "type": "text", "pts": 3, "accept": ["我妈妈", "我的妈妈"], "hint": "With close family members, 的 is usually left out after a pronoun.", "model": "我妈妈"}, {"id": "g5a", "tag": "还是", "label": "Which structure is used to form alternative questions?", "type": "mc", "pts": 2, "choices": ["……吗？", "（是）……还是……？", "……呢？", "……也……"], "correct": 1, "hint": "An alternative question offers two choices: A … B?"}, {"id": "g5b", "tag": "还是", "label": "Make up an alternative question with 还是.", "type": "open", "pts": 3, "must": "还是", "mustMsg": "Your question needs 还是 with a choice before and after it, like 你喜欢…还是…？", "note": "Example: 你喜欢吃中国菜还是美国菜？", "hint": "Put 还是 between the two choices: 你喜欢 A 还是 B？", "model": "你喜欢吃中国菜还是美国菜？"}], "unscramble": [{"tiles": ["？", "今天", "几月几号", "是"], "hint": "What is the date today?", "accept": ["今天是几月几号？"], "pts": 2}, {"tiles": ["请", "你", "星期四", "怎么样", "吃饭", "，", "？", "我"], "hint": "I invite you to eat on Thursday, how about it?", "accept": ["我星期四请你吃饭，怎么样？", "我请你星期四吃饭，怎么样？", "星期四我请你吃饭，怎么样？"], "pts": 2}, {"tiles": ["可是", "中国菜", "英国人", "我", "。", "是", "我", "吃", "，", "喜欢"], "hint": "I am English, but I like Chinese food.", "accept": ["我是英国人，可是我喜欢吃中国菜。"], "pts": 2}, {"tiles": ["还是", "你", "？", "吃", "美国菜", "喜欢", "中国菜"], "hint": "Do you like to eat Chinese food or American food?", "accept": ["你喜欢吃中国菜还是美国菜？"], "pts": 2}, {"tiles": ["我", "。", "那天", "的", "生日", "是"], "hint": "That day is my birthday.", "accept": ["那天是我的生日。"], "pts": 2}]};
+var CFG = {"id": "l3d1", "lesson": 3, "dialogue": 1, "zh": "时间", "audio": [{"label": "Audio 1–9", "src": "audio/L3.11.mp3", "before": 0}], "diFormat": {"title": "Write dates and times in this format:", "examples": [["Date", "2025年3月17号，星期一"], ["Time", "晚上9:30"]]}, "dictation": [{"answer": "2019年7月26号，星期五", "points": 2, "long": false}, {"answer": "9月12号是星期几？", "points": 2, "long": false}, {"answer": "2:05", "points": 2, "long": false}, {"answer": "11:45", "points": 2, "long": false}, {"answer": "晚上8:05", "points": 2, "long": false}, {"answer": "你今年多大？", "points": 2, "long": false}, {"answer": "今天晚上我请你和你妹妹吃美国菜，怎么样？", "points": 2, "long": true}, {"answer": "你哥哥是老师还是学生？", "points": 2, "long": false}, {"answer": "他姓高还是姓王？", "points": 2, "long": false}], "cw": {"rows": 9, "cols": 15, "words": [{"n": 3, "dir": "across", "r": 2, "c": 0, "ans": "xiexie", "clue": "v: to thank"}, {"n": 6, "dir": "across", "r": 3, "c": 11, "ans": "chi", "clue": "v: to eat"}, {"n": 7, "dir": "across", "r": 5, "c": 6, "ans": "wanshang", "clue": "t/n: evening; night"}, {"n": 8, "dir": "across", "r": 6, "c": 8, "ans": "yingguo", "clue": "n: Britain; England"}, {"n": 9, "dir": "across", "r": 8, "c": 11, "ans": "tian", "clue": "n: day"}, {"n": 1, "dir": "down", "r": 0, "c": 1, "ans": "shier", "clue": "nu: twelve"}, {"n": 2, "dir": "down", "r": 1, "c": 4, "ans": "jiuyue", "clue": "n: September"}, {"n": 4, "dir": "down", "r": 2, "c": 8, "ans": "dian", "clue": "m: o’clock"}, {"n": 5, "dir": "down", "r": 2, "c": 12, "ans": "shengri", "clue": "n: birthday"}, {"n": 10, "dir": "down", "r": 7, "c": 13, "ans": "da", "clue": "adj: big; old"}]}, "grammar": [{"id": "g2a", "tag": "Dates", "label": "What is the word order for dates?", "type": "mc", "pts": 2, "choices": ["Day of the week → day → month → year", "Month → day → year", "Year → month → day → day of the week", "Day → month → year"], "correct": 2, "hint": "Chinese dates go from the biggest unit to the smallest.", "fixedPts": 2}, {"id": "g3a", "tag": "Telling time", "label": "Translate: 7:10", "type": "text", "pts": 2, "accept": ["七点十分", "七点十"], "hint": "Use 点 for the hour and 分 for the minutes.", "model": "七点十分", "fixedPts": 2}, {"id": "g3b", "tag": "Telling time", "label": "Translate: 2:15", "type": "text", "pts": 2, "accept": ["两点十五分", "两点十五", "两点一刻"], "hint": "Use 点 for the hour. 2 o’clock is 两点. 15 minutes can be 十五分 or 一刻.", "model": "两点十五分 / 两点一刻", "fixedPts": 2}, {"id": "g3c", "tag": "Telling time", "label": "Translate: 9:45", "type": "text", "pts": 2, "accept": ["九点四十五分", "九点四十五", "九点三刻"], "hint": "45 minutes can be 四十五分 or 三刻 (three quarters).", "model": "九点四十五分 / 九点三刻", "fixedPts": 2}, {"id": "g3d", "tag": "Telling time", "label": "Translate: 12:30", "type": "text", "pts": 2, "accept": ["十二点半", "十二点三十分", "十二点三十"], "hint": "30 minutes can be 半 (half) or 三十分.", "model": "十二点半 / 十二点三十分", "fixedPts": 2}, {"id": "g3e", "tag": "Telling time", "label": "Translate: 2:05", "type": "text", "pts": 2, "accept": ["两点零五分", "两点零五"], "note": "Remember: add 零 before a single-digit number of minutes.", "hint": "2 o’clock is 两点. Add 零 before a single-digit number of minutes.", "model": "两点零五分", "fixedPts": 2}, {"id": "g4a", "tag": "的", "label": "What does 的 mean?", "type": "mc", "pts": 2, "choices": ["It shows possession, like ’s or “of”", "It turns a sentence into a question", "It means “also”", "It means “to be”"], "correct": 0, "hint": "Think of 我的书 (my book) and 老师的名字 (the teacher’s name).", "fixedPts": 2}, {"id": "g4b", "tag": "的", "label": "When can 的 be omitted?", "type": "mc", "pts": 2, "choices": ["Whenever the sentence is a question", "After a pronoun, before a close relative or relationship (我妈妈)", "Before any job title (他医生)", "It can never be omitted"], "correct": 1, "hint": "Compare 我妈妈 with 我的书. Which one is a close relationship?", "fixedPts": 2}, {"id": "g4c", "tag": "的", "label": "Translate: his doctor", "type": "text", "pts": 2, "accept": ["他的医生"], "hint": "Owner + 的 + noun: 他 + 的 + 医生.", "model": "他的医生", "fixedPts": 2}, {"id": "g4d", "tag": "的", "label": "Translate: my mom", "type": "text", "pts": 2, "accept": ["我妈妈", "我的妈妈"], "hint": "With close family members, 的 is usually left out after a pronoun.", "model": "我妈妈", "fixedPts": 2}, {"id": "g5a", "tag": "还是", "label": "Which structure is used to form alternative questions?", "type": "mc", "pts": 2, "choices": ["……吗？", "（是）……还是……？", "……呢？", "……也……"], "correct": 1, "hint": "An alternative question offers two choices: A … B?", "fixedPts": 2}], "unscramble": [{"tiles": ["？", "今天", "几月几号", "是"], "hint": "What is the date today?", "accept": ["今天是几月几号？"], "pts": 2}, {"tiles": ["请", "你", "星期四", "怎么样", "吃饭", "，", "？", "我"], "hint": "I invite you to eat on Thursday, how about it?", "accept": ["我星期四请你吃饭，怎么样？", "我请你星期四吃饭，怎么样？", "星期四我请你吃饭，怎么样？"], "pts": 2}, {"tiles": ["可是", "中国菜", "英国人", "我", "。", "是", "我", "吃", "，", "喜欢"], "hint": "I am English, but I like Chinese food.", "accept": ["我是英国人，可是我喜欢吃中国菜。"], "pts": 2}, {"tiles": ["还是", "你", "？", "吃", "美国菜", "喜欢", "中国菜"], "hint": "Do you like to eat Chinese food or American food?", "accept": ["你喜欢吃中国菜还是美国菜？"], "pts": 2}, {"tiles": ["我", "。", "那天", "的", "生日", "是"], "hint": "That day is my birthday.", "accept": ["那天是我的生日。"], "pts": 2}]};
 /* ================================================= */
 var AUDIO_GROUPS=CFG.audio, DICTATION=CFG.dictation;
 function sum(a,f){ return a.reduce(function(t,x){ return t+f(x); },0); }
 if (!CFG.cw) CFG.cw={rows:0,cols:0,words:[]};
 var P1_NAME = CFG.ws ? "Word search" : "Crossword";
-var CW_MAX = CFG.ws ? CFG.ws.points : (CFG.cw.points || CFG.cw.words.length), US_MAX=sum(CFG.unscramble,function(x){return x.pts||2;}), RD_MAX=sum(CFG.reading||[],function(x){return x.pts;}), GR_MAX=sum(CFG.grammar,function(x){return x.pts;}), DI_MAX=sum(CFG.dictation,function(x){return x.points;});
+var CW_MAX = CFG.ws ? CFG.ws.points : (CFG.cw.points || CFG.cw.words.length), US_MAX=sum(CFG.unscramble,function(x){return x.pts||2;}), RD_MAX=sum(CFG.reading||[],function(x){return x.pts;}), X_MAX=sum((CFG.extra&&CFG.extra.items)||[],function(x){return x.pts;}), GR_MAX=sum(CFG.grammar,function(x){return x.pts;}), DI_MAX=sum(CFG.dictation,function(x){return x.points;});
 var CN_DIGIT={"零":0,"〇":0,"○":0,"一":1,"二":2,"两":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};
 function cnToNum(t){
   if (/^\d+$/.test(t)) return +t;
@@ -529,11 +561,13 @@ wsPaint();
 
 /* ---------- 2. Grammar ---------- */
 var READING = CFG.reading || [];
-CFG.grammar.forEach(function(q){ q._sec="gr"; }); READING.forEach(function(q){ q._sec="rd"; });
-var GRAMMAR = CFG.grammar.concat(READING);
-var grBox=$("grammar"), rdBox=$("reading");
+var EXTRA = (CFG.extra && CFG.extra.items) || [];
+CFG.grammar.forEach(function(q){ q._sec="gr"; }); READING.forEach(function(q){ q._sec="rd"; }); EXTRA.forEach(function(q){ q._sec="x"; });
+var GRAMMAR = CFG.grammar.concat(EXTRA, READING);
+var grBox=$("grammar"), rdBox=$("reading"), xBox=$("extra");
+if (EXTRA.length){ $("sec-x").hidden=false; $("xTitle").textContent=CFG.extra.title||"Extra"; if (CFG.extra.intro) $("xDir").innerHTML=CFG.extra.intro; }
 if (READING.length) $("sec-rd").hidden=false; if (CFG.readingTitle) $("rdTitle").textContent=CFG.readingTitle; if (CFG.readingIntro) $("rdDir").innerHTML=CFG.readingIntro; if (CFG.readingBtn){ $("rdCheck").textContent="Check "+CFG.readingBtn; $("rdReset").textContent="Reset "+CFG.readingBtn; }
-var _secIdx={gr:0,rd:0};
+var _secIdx={gr:0,rd:0,x:0};
 GRAMMAR.forEach(function(q){ if (q._sec==="rd" && CFG.passage) return; var i=_secIdx[q._sec]++;
   var d=document.createElement("div"); d.className="q"; d.id="q-"+q.id;
   var html='<div class="q-label"><span class="tag han">'+q.tag+'</span><span class="point">'+q.pts+' pts</span></div><label for="'+q.id+'"><b>'+(i+1)+'.</b> <span class="han">'+q.label+'</span></label>';
@@ -545,10 +579,10 @@ GRAMMAR.forEach(function(q){ if (q._sec==="rd" && CFG.passage) return; var i=_se
     html+='<input type="text" class="zh" id="'+q.id+'" autocomplete="off" placeholder="'+(q.placeholder||(q.type==="en"?"Type in English":"Type in Chinese characters"))+'">';
     if (q.note) html+='<p class="note han">'+q.note+'</p>';
   }
-  if (q.images){ var lab=html.indexOf('</label>')>=0?'</label>':'</p>'; var k=html.indexOf(lab)+lab.length;
+  if (q.images){ var lab=q.type==="mc"?'</p>':(html.indexOf('</label>')>=0?'</label>':'</p>'); var k=html.indexOf(lab)+lab.length;
     html=html.slice(0,k)+'<div class="q-imgs">'+q.images.map(function(src){ return '<img src="'+src+'" alt="'+(q.imgAlt||"")+'">'; }).join("")+'</div>'+(q.ask?'<p class="q-ask han">'+q.ask+'</p>':'')+html.slice(k); }
   html+='<p class="model" id="'+q.id+'-model" hidden></p>';
-  d.innerHTML=html; (q._sec==="rd"?rdBox:grBox).appendChild(d);
+  d.innerHTML=html; (q._sec==="rd"?rdBox:q._sec==="x"?xBox:grBox).appendChild(d);
 });
 if (CFG.passage){
   var ph='<div class="passage han">'+CFG.passage.replace(/\[\[(\d+)\]\]/g,function(_,n){ var q=READING[+n-1];
@@ -557,7 +591,7 @@ if (CFG.passage){
   rdBox.innerHTML=ph;
 }
 function _clearField(e){ var t=e.target; t.classList.remove("ok-field","bad-field"); var c=t.closest(".choices"); if(c) c.querySelectorAll(".choice").forEach(function(x){x.classList.remove("ok-field","bad-field");}); save(); }
-grBox.addEventListener("input",_clearField); rdBox.addEventListener("input",_clearField);
+grBox.addEventListener("input",_clearField); rdBox.addEventListener("input",_clearField); xBox.addEventListener("input",_clearField);
 function grItem(q){
   if (q.type==="text"){ var v=norm($(q.id).value); return {ans:$(q.id).value.trim(), ok: q.accept.some(function(a){ return norm(a)===v; })}; }
   if (q.type==="mc"){ var sel=document.querySelector('input[name="'+q.id+'"]:checked'); return {ans: sel? q.choices[+sel.value] : "", ok: !!sel && +sel.value===q.correct, sel: sel? +sel.value : -1}; }
@@ -565,12 +599,13 @@ function grItem(q){
   if (q.type==="date") return {ans:raw, ok:checkToday(v)};
   if (q.type==="en"){ var lo=" "+raw.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ")+" "; return {ans:raw, ok: !!raw && q.groups.every(function(g){ return g.some(function(alt){ return lo.indexOf(alt)>=0; }); })}; }
   var hasHan=/[一-鿿]/.test(v), w=q.must, at=v.indexOf(w);
-  var okish = hasHan && at>=0 && (q.mustPos==="any" ? v.length>w.length : (at>0 && at+w.length<v.length));
+  var okish = hasHan && at>=0 && (q.mustPos==="any" ? v.length>w.length : (at>0 && at+w.length<v.length)) && (!q.mustAll || q.mustAll.every(function(m){ return v.indexOf(m)>=0; })) && (!q.mustN || v.split(w).length-1>=q.mustN);
   return {ans:raw, ok:okish, open:true};
 }
 function secScore(sec){ var s=0; GRAMMAR.forEach(function(q){ if(q._sec===sec && grItem(q).ok) s+=q.pts; }); return s; }
 function grScore(){ return secScore("gr"); }
 function rdScore(){ return secScore("rd"); }
+function xScore(){ return secScore("x"); }
 var GR_TRIES=4;
 var grState = (saved.grState && typeof saved.grState==="object") ? saved.grState : {};
 function grSt(q){ return grState[q.id] || (grState[q.id]={tries:0,done:null}); }
@@ -593,7 +628,7 @@ function grPaint0(q){
     m.innerHTML = (q.type==="open"||q.type==="date" ? "Example answer: " : "Correct answer: ")+'<span class="key">'+esc(grAnswer(q))+'</span>';
     if (q.type==="mc") $(q.id+"-c"+q.correct).classList.add("right"); return; }
   if (st.tries===1 || st.tries===2){ mark(false); m.hidden=false; m.className="model hint";
-    m.innerHTML='<b>Hint:</b> <span class="han">'+(q.hints ? q.hints[q.hints.length-1] : (q.hint||"Read the grammar point again."))+'</span><br><span class="note">'+(GR_TRIES-st.tries)+' tries left.</span>'; }
+    m.innerHTML='<b>Hint:</b> <span class="han">'+(q.hints ? q.hints[Math.min(st.tries,q.hints.length)-1] : (q.hint||"Read the grammar point again."))+'</span><br><span class="note">'+(GR_TRIES-st.tries)+' tries left.</span>'; }
   else if (st.tries>=3){ mark(false); m.hidden=false; m.className="model answer";
     m.innerHTML=(q.type==="open"||q.type==="date" ? "Example answer: " : "Correct answer: ")+'<span class="key">'+esc(grAnswer(q))+'</span><br><span class="note">Read the correct answer and fix your mistake. Check one more time to earn the points.</span>';
     if (q.type==="mc") $(q.id+"-c"+q.correct).classList.add("right"); }
@@ -615,6 +650,7 @@ function checkSec(sec, fbId, MAX, name){
   checked[sec]=true; save();
 }
 $("grCheck").addEventListener("click", function(){ checkSec("gr","grFb",GR_MAX,"Grammar"); });
+$("xCheck").addEventListener("click", function(){ checkSec("x","xFb",X_MAX,(CFG.extra&&CFG.extra.title)||"Extra"); });
 $("rdCheck").addEventListener("click", function(){ checkSec("rd","rdFb",RD_MAX,CFG.readingTitle||"Reading"); });
 
 /* ---------- 3. Unscramble ---------- */
@@ -733,6 +769,35 @@ if (CFG.writing){ var W=CFG.writing; $("sec-wr").hidden=false; $("wrPrompt").inn
   if (W.bank && W.bank.length){ $("wrBank").hidden=false; $("wrBank").innerHTML='<b>Useful words</b>'+W.bank.map(function(w){ return '<span>'+w+'</span>'; }).join(""); }
 }
 var WR_TASKS = (CFG.writing && CFG.writing.tasks) || [];
+var WR_CHAT = (CFG.writing && (CFG.writing.chat || CFG.writing.picChat)) || null, CHAT_N=0;
+if (CFG.writing && CFG.writing.picChat){
+  document.querySelector("#sec-wr .wr-layout").hidden=true;
+  var PC=CFG.writing.picChat, pc=document.createElement("div"); pc.className="picchat"; pc.id="wrChat";
+  var col=PC.col||[36.5,96.8], ph='';
+  PC.slices.forEach(function(src,i){
+    ph+='<img src="'+src+'" alt="'+(i===0?esc(CFG.writing.alt||"Chat"):"")+'">';
+    if (i<PC.slices.length-1){ ph+='<div class="pc-row"><div class="pc-col" style="margin-left:'+col[0]+'%;width:'+(col[1]-col[0])+'%"><textarea class="reply zh" id="wrc-'+CHAT_N+'" aria-label="Your reply '+(CHAT_N+1)+'" placeholder="Reply '+(CHAT_N+1)+': type in Chinese…"></textarea></div></div>'; CHAT_N++; }
+  });
+  pc.innerHTML=ph; $("wrPrompt").after(pc);
+  pc.addEventListener("input", function(){ save(); });
+  WR_CHAT=null;
+}
+if (WR_CHAT){
+  document.querySelector("#sec-wr .wr-layout").hidden=true;
+  var ch=document.createElement("div"); ch.className="chat"; ch.id="wrChat";
+  var ini=(WR_CHAT.ini||"F");
+  var html='<div class="chat-top"><span class="av">'+ini+'</span><span><b>'+esc(WR_CHAT.name||"Friend")+'</b><small>'+(WR_CHAT.sub||"Active now")+'</small></span></div><div class="chat-body">';
+  WR_CHAT.messages.forEach(function(m){
+    if (m.reply){ html+='<div class="chat-row me"><textarea class="reply zh" id="wrc-'+CHAT_N+'" aria-label="Your reply '+(CHAT_N+1)+'" placeholder="'+(m.placeholder||"Type your reply in Chinese…")+'"></textarea></div>'; CHAT_N++; }
+    else if (m.seen){ html+='<span class="chat-seen">'+esc(m.seen)+'</span>'; }
+    else if (m.from==="me"){ html+='<div class="chat-row me"><div class="bub">'+esc(m.text)+'</div></div>'; }
+    else { html+='<div class="chat-row them"><span class="av">'+ini+'</span><div class="bub">'+esc(m.text)+'</div></div>'; }
+  });
+  html+='</div>'; ch.innerHTML=html;
+  $("wrPrompt").after(ch);
+  if (CFG.writing.image){ var fg=document.createElement("figure"); fg.className="wr-fig chat-pic"; fg.innerHTML='<img src="'+CFG.writing.image+'" alt="'+esc(CFG.writing.alt||"Chat")+'">'+(CFG.writing.caption?'<figcaption class="note">'+esc(CFG.writing.caption)+'</figcaption>':''); $("wrPrompt").after(fg); }
+  ch.addEventListener("input", function(){ save(); });
+}
 if (WR_TASKS.length){
   document.querySelector("#sec-wr .wr-layout").hidden=true; $("wrTasks").hidden=false;
   $("wrTasks").innerHTML = WR_TASKS.map(function(t,i){ return '<div class="wr-task"><h3>'+t.title+'</h3><div class="wr-task-grid">'+
@@ -748,9 +813,10 @@ function wrCount(){ var n=(($("wr-text").value||"").match(/[一-鿿]/g)||[]).len
   WR_TASKS.forEach(function(_,i){ wrTaskCount(i); }); }
 $("wr-text").addEventListener("input", function(){ wrCount(); save(); });
 $("wrTasks").addEventListener("input", function(){ wrCount(); save(); });
-function wrText(){ if (!WR_TASKS.length) return esc($("wr-text").value.trim())||"(blank)";
+function wrText(){ if (CHAT_N){ var a=[]; for (var i=0;i<CHAT_N;i++) a.push("Reply "+(i+1)+": "+(esc($("wrc-"+i).value.trim())||"(blank)")); return a.join("<br>"); }
+  if (!WR_TASKS.length) return esc($("wr-text").value.trim())||"(blank)";
   return WR_TASKS.map(function(t,i){ return '<div class="rc-task"><b>'+t.title+'</b><br>Words: '+(esc($("wrt-"+i+"-l").value.trim())||"(blank)")+'<br>'+(esc($("wrt-"+i+"-p").value.trim())||"(blank)")+'</div>'; }).join(""); }
-function resetWR(){ $("wr-text").value=""; WR_TASKS.forEach(function(_,i){ $("wrt-"+i+"-l").value=""; $("wrt-"+i+"-p").value=""; }); wrCount(); $("wrFb").textContent=""; }
+function resetWR(){ $("wr-text").value=""; for (var ci=0;ci<CHAT_N;ci++) $("wrc-"+ci).value=""; WR_TASKS.forEach(function(_,i){ $("wrt-"+i+"-l").value=""; $("wrt-"+i+"-p").value=""; }); wrCount(); $("wrFb").textContent=""; }
 
 /* ---------- Points, save/restore, finish ---------- */
 var checked = saved.checked || {};
@@ -758,11 +824,12 @@ var HAS_P1 = !!(CFG.ws || CFG.cw.words.length), WR_MAX = CFG.writing ? CFG.writi
 if (!HAS_P1){ $("sec-cw").hidden=true; $("sec-ws").hidden=true; }
 if (!UNSCRAMBLE.length) $("sec-us").hidden=true;
 if (!DICTATION.length) $("sec-di").hidden=true;
-$("pill-crossword").textContent=CW_MAX+" points"; $("pill-ws").textContent=CW_MAX+" points"; $("pill-unscramble").textContent=US_MAX+" points"; $("pill-grammar").textContent=GR_MAX+" points"; $("pill-reading").textContent=RD_MAX+" points"; $("pill-dictation").textContent=DI_MAX+" points"; $("pill-wr").textContent=WR_MAX+" points";
+$("pill-x").textContent=X_MAX+" points"; $("pill-crossword").textContent=CW_MAX+" points"; $("pill-ws").textContent=CW_MAX+" points"; $("pill-unscramble").textContent=US_MAX+" points"; $("pill-grammar").textContent=GR_MAX+" points"; $("pill-reading").textContent=RD_MAX+" points"; $("pill-dictation").textContent=DI_MAX+" points"; $("pill-wr").textContent=WR_MAX+" points";
 function partList(){ var p=[];
   if (HAS_P1) p.push({name:P1_NAME, max:CW_MAX, score:function(){ return p1Score(); }});
   if (UNSCRAMBLE.length) p.push({name:"Unscramble", max:US_MAX, score:usScore});
   p.push({name:"Grammar", max:GR_MAX, score:grScore});
+  if (EXTRA.length) p.push({name:CFG.extra.title||"Extra", max:X_MAX, score:xScore});
   if (READING.length) p.push({name:CFG.readingTitle||"Reading", max:RD_MAX, score:rdScore});
   if (CFG.writing) p.push({name:"Writing", max:WR_MAX, teacher:true});
   if (DICTATION.length) p.push({name:"Dictation", max:DI_MAX, score:diScore, teacher:DI_TEACHER});
@@ -775,7 +842,7 @@ function collect(){
   Object.keys(cells).forEach(function(k){ if(cells[k].input.value) o.cw[k]=cells[k].input.value; });
   GRAMMAR.forEach(function(q){ if(q.type==="mc"){ var s=document.querySelector('input[name="'+q.id+'"]:checked'); o.gr[q.id]=s?+s.value:-1; } else o.gr[q.id]=$(q.id).value; });
   DICTATION.forEach(function(_,i){ o.di[i]=$("di-"+i).value; });
-  o.diTries=diTries; o.ws=wsFound; o.grState=grState; o.wr=$("wr-text").value; o.wrt=WR_TASKS.map(function(_,i){ return [$("wrt-"+i+"-l").value,$("wrt-"+i+"-p").value]; });
+  o.diTries=diTries; o.ws=wsFound; o.grState=grState; o.wr=$("wr-text").value; o.wrc=[]; for (var ci=0;ci<CHAT_N;ci++) o.wrc.push($("wrc-"+ci).value); o.wrt=WR_TASKS.map(function(_,i){ return [$("wrt-"+i+"-l").value,$("wrt-"+i+"-p").value]; });
   return o;
 }
 (function restore(){
@@ -785,6 +852,7 @@ function collect(){
   if (saved.di) DICTATION.forEach(function(_,i){ if(saved.di[i]) $("di-"+i).value=saved.di[i]; });
   if (saved.name) $("student-name").value=saved.name;
   if (saved.wr) $("wr-text").value=saved.wr;
+  if (saved.wrc) saved.wrc.forEach(function(v,i){ if($("wrc-"+i)) $("wrc-"+i).value=v||""; });
   if (saved.wrt) saved.wrt.forEach(function(v,i){ if($("wrt-"+i+"-l")){ $("wrt-"+i+"-l").value=v[0]||""; $("wrt-"+i+"-p").value=v[1]||""; } });
   wrCount();
   if (graded){ DICTATION.forEach(function(_,i){ diPaint(i); }); if (DICTATION.every(function(_,i){ return diDone(i); })) $("diCheck").disabled=true; }
@@ -812,6 +880,7 @@ $("finishBtn").addEventListener("click", function(){
     '<table><thead><tr><th>Part</th><th>Score</th></tr></thead><tbody>'+
     rows+
     '<tr class="total"><td>'+(pending?'Total so far':'Total')+'</td><td>'+auto+' / '+maxAuto+'</td></tr></tbody></table>'+
+    (CFG.showSentences ? '<div><p><b>My sentences</b></p><div class="rc-writing">'+CFG.grammar.map(function(q,i){ return (i+1)+'. '+(q.word?'<b>'+esc(q.word)+'</b> ':'')+(esc($(q.id).value.trim())||'(blank)'); }).join('<br>')+'</div></div>' : '')+
     (CFG.writing ? '<div><p><b>My writing</b></p><div class="rc-writing">'+wrText()+'</div></div>' : '')+
     (DICTATION.length && DI_TEACHER ? '<div><p><b>My dictation</b></p><div class="rc-writing">'+DICTATION.map(function(_,i){ return (DICTATION.length>1?(i+1)+'. ':'')+(esc($("di-"+i).value.trim())||'(blank)'); }).join('<br>')+'</div></div>' : '')+
     '<p class="rc-canvas">Take a screenshot of this card and upload it to Canvas.</p>';
@@ -831,6 +900,7 @@ function resetSec(sec){
 }
 function resetGR(){ resetSec("gr"); $("grFb").textContent=""; }
 function resetRD(){ resetSec("rd"); $("rdFb").textContent=""; }
+function resetX(){ resetSec("x"); $("xFb").textContent=""; }
 function resetDI(){
   document.querySelectorAll("#dict audio").forEach(function(a){ a.pause(); try{ a.currentTime=0; }catch(e){} });
   DICTATION.forEach(function(_,i){ var el=$("di-"+i); el.value=""; el.readOnly=false; diTries[i]=0; diPaint(i); });
@@ -849,9 +919,10 @@ confirmReset($("cwReset"), resetCW, ["cwFb","Crossword reset. Try it again!"]);
 confirmReset($("wsReset"), resetWS, ["wsFb","Word search reset. Try it again!"]);
 confirmReset($("usReset"), resetUS, ["usFb","Unscramble reset. Try it again!"]);
 confirmReset($("grReset"), resetGR, ["grFb","Grammar reset. Try it again!"]);
+confirmReset($("xReset"), resetX, ["xFb","Reset. Try it again!"]);
 confirmReset($("rdReset"), resetRD, ["rdFb","Reading reset. Try it again!"]);
 confirmReset($("diReset"), resetDI, ["diFb","Dictation reset. You have 3 new tries for each item."]);
 confirmReset($("wrReset"), resetWR, ["wrFb","Writing cleared."]);
-confirmReset($("resetAll"), function(){ resetCW(); if (CFG.ws) resetWS(); resetUS(); resetGR(); resetRD(); resetDI(); resetWR(); $("finFb").textContent=""; window.scrollTo({top:0,behavior:"smooth"}); }, null);
+confirmReset($("resetAll"), function(){ resetCW(); if (CFG.ws) resetWS(); resetUS(); resetGR(); resetX(); resetRD(); resetDI(); resetWR(); $("finFb").textContent=""; window.scrollTo({top:0,behavior:"smooth"}); }, null);
 </script>
 </body></html>
