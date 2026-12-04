@@ -209,6 +209,9 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
 td:last-child,th:last-child{text-align:right}
 .total td{font-weight:700;border-bottom:0}
 @media (max-width:700px){.cw-layout{grid-template-columns:1fr}}
+.pc-code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:70px;margin:8px 0;word-break:break-all}
+#pcOut{user-select:all;-webkit-user-select:all}
+.pc-top{margin:10px 0 0;font-size:14px}.pc-top a{color:var(--accent);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
@@ -220,6 +223,7 @@ td:last-child,th:last-child{text-align:right}
     <h1>Lesson 2 Dialogue 1 <span class="han">家庭</span></h1>
     <p>Work through every part. Use <b>Check</b> to see how you did and fix mistakes. When you finish, enter your name and screenshot your completion card for Canvas.</p>
     <div class="points" id="pointPills"></div>
+    <p class="pc-top" id="pcTop">Started on another device? <a href="#sec-pc">Load your progress code</a></p>
   </section>
 
   <!-- 1 Crossword -->
@@ -317,6 +321,18 @@ td:last-child,th:last-child{text-align:right}
     <p class="feedback" id="finFb" aria-live="polite"></p>
   </section>
 
+  <section class="card" id="sec-pc">
+    <div class="card-head"><h2>Save my progress · 换设备</h2></div>
+    <p class="directions">Your work is saved automatically on <b>this</b> device. Moving to another computer or tablet? Make a progress code here, keep it somewhere you can open on the other device (for example, email it to yourself), then paste it into this box on the other device.</p>
+    <div class="row"><button type="button" class="primary" id="pcMake">Get my progress code</button><button type="button" id="pcCopy" hidden>Copy code</button></div>
+    <textarea id="pcOut" class="pc-code" readonly hidden data-allowcopy="1" aria-label="Your progress code"></textarea>
+    <p class="feedback" id="pcMakeFb" aria-live="polite"></p>
+    <label for="pcIn"><b>On the other device:</b> paste your code here</label>
+    <textarea id="pcIn" class="pc-code" data-allowpaste="1" placeholder="Paste your progress code" autocomplete="off" spellcheck="false"></textarea>
+    <div class="row"><button type="button" class="primary" id="pcLoad">Load my progress</button></div>
+    <p class="feedback" id="pcLoadFb" aria-live="polite"></p>
+  </section>
+
   <section class="card" id="receipt" hidden aria-live="polite"></section>
 </div>
 
@@ -350,18 +366,18 @@ var saved = {};
 try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e) { saved = {}; }
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(collect())); } catch(e) {} }
 var $ = function(id){ return document.getElementById(id); };
-function norm(s){ return (s||"").replace(/[\s，。？！、,.?!:：;；“”"'‘’…·\-—]/g,"").replace(/您/g,"你").trim(); }
-var normStrict = function(s){ return (s||"").replace(/[\s，。？！、,.?!:：;；“”"'‘’…·\-—]/g,"").trim(); };
+function norm(s){ return (s||"").replace(/[零○◯]/g,"〇").replace(/[\s，。？！、,.?!:：;；“”"'‘’…·\-—]/g,"").replace(/您/g,"你").trim(); }
+var normStrict = function(s){ return (s||"").replace(/[零○◯]/g,"〇").replace(/[\s，。？！、,.?!:：;；“”"'‘’…·\-—]/g,"").trim(); };
 
 /* ---------- No copy / paste (teacher rule: answers must be typed) ---------- */
 (function(){
   var tipT=null;
   function tip(msg){ var d=document.querySelector(".nopaste-tip"); if(!d){ d=document.createElement("div"); d.className="nopaste-tip"; d.setAttribute("role","status"); document.body.appendChild(d); }
     d.textContent=msg; d.hidden=false; clearTimeout(tipT); tipT=setTimeout(function(){ d.hidden=true; },2500); }
-  function isField(el){ return el && (el.tagName==="INPUT"||el.tagName==="TEXTAREA"); }
+  function isField(el){ return el && (el.tagName==="INPUT"||el.tagName==="TEXTAREA") && !(el.dataset && el.dataset.allowpaste); }
   ["paste","drop"].forEach(function(ev){ document.addEventListener(ev,function(e){ if(isField(e.target)){ e.preventDefault(); tip("Pasting is turned off. Please type your answer."); } },true); });
   document.addEventListener("beforeinput",function(e){ if(isField(e.target) && (e.inputType==="insertFromPaste"||e.inputType==="insertFromDrop"||e.inputType==="insertFromPasteAsQuotation")){ e.preventDefault(); tip("Pasting is turned off. Please type your answer."); } },true);
-  ["copy","cut"].forEach(function(ev){ document.addEventListener(ev,function(e){ e.preventDefault(); tip("Copying is turned off. Please type your answer."); },true); });
+  ["copy","cut"].forEach(function(ev){ document.addEventListener(ev,function(e){ var t=e.target; if(t && t.closest && t.closest("[data-allowcopy],[data-allowpaste]")) return; e.preventDefault(); tip("Copying is turned off. Please type your answer."); },true); });
   document.addEventListener("dragstart",function(e){ if(!isField(e.target)) e.preventDefault(); },true);
 })();
 
@@ -853,5 +869,54 @@ confirmReset($("rdReset"), resetRD, ["rdFb","Reading reset. Try it again!"]);
 confirmReset($("diReset"), resetDI, ["diFb","Dictation reset. You have 3 new tries for each item."]);
 confirmReset($("wrReset"), resetWR, ["wrFb","Writing cleared."]);
 confirmReset($("resetAll"), function(){ resetCW(); if (CFG.ws) resetWS(); resetUS(); resetGR(); resetRD(); resetDI(); resetWR(); $("finFb").textContent=""; window.scrollTo({top:0,behavior:"smooth"}); }, null);
+/* ---------- Progress code (move work to another device) ---------- */
+(function(){
+  var PFX="ZHU-"+CFG.id+"-";
+  function b64(u8){ var s=""; for(var i=0;i<u8.length;i++) s+=String.fromCharCode(u8[i]); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  function unb64(t){ t=t.replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; var s=atob(t), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+  function sum(t){ var h=2166136261; t=CFG.id+"|"+t; for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36); }
+  function pipe(u8,Kind,mode){ return new Response(new Blob([u8]).stream().pipeThrough(new Kind(mode))).arrayBuffer().then(function(b){ return new Uint8Array(b); }); }
+  var Z = typeof CompressionStream!=="undefined" && typeof DecompressionStream!=="undefined";
+  function make(){
+    var raw=new TextEncoder().encode(JSON.stringify(collect()));
+    return (Z ? pipe(raw,CompressionStream,"deflate-raw").then(function(c){ return "z"+b64(c); }) : Promise.resolve("p"+b64(raw)))
+      .then(function(body){ return PFX+body+"."+sum(body); });
+  }
+  function read(code){
+    code=(code||"").replace(/\s+/g,"");
+    if (code.indexOf("ZHU-")!==0) return Promise.reject("This doesn’t look like a progress code.");
+    if (code.indexOf(PFX)!==0) return Promise.reject("This code is for a different self-assessment.");
+    var rest=code.slice(PFX.length), dot=rest.lastIndexOf("."); if (dot<0) return Promise.reject("This code is incomplete. Copy the whole code.");
+    var body=rest.slice(0,dot); if (sum(body)!==rest.slice(dot+1)) return Promise.reject("This code is incomplete or was changed. Copy the whole code again.");
+    var kind=body[0], u8; try { u8=unb64(body.slice(1)); } catch(e){ return Promise.reject("This code is incomplete. Copy the whole code."); }
+    var p = kind==="z" ? (Z ? pipe(u8,DecompressionStream,"deflate-raw") : Promise.reject("This browser is too old to open the code. Try Chrome, Edge or Safari.")) : Promise.resolve(u8);
+    return p.then(function(r){ return JSON.parse(new TextDecoder().decode(r)); });
+  }
+  $("pcMake").addEventListener("click", function(){
+    var fb=$("pcMakeFb");
+    make().then(function(code){ var o=$("pcOut"); o.value=code; o.hidden=false; $("pcCopy").hidden=false; o.focus(); o.select();
+      fb.className="feedback ok"; fb.textContent="Here is your code. Copy it and keep it somewhere you can open on the other device. It saves everything you’ve done up to now."; })
+     .catch(function(){ fb.className="feedback bad"; fb.textContent="Sorry, the code could not be made on this browser."; });
+  });
+  $("pcCopy").addEventListener("click", function(){
+    var o=$("pcOut"), fb=$("pcMakeFb");
+    function ok(){ fb.className="feedback ok"; fb.textContent="Copied! Now paste it into an email to yourself (or a note) so you can open it on the other device."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(o.value).then(ok, function(){ o.focus(); o.select(); fb.textContent="Select the code and copy it (Ctrl/⌘ + C)."; });
+    else { o.focus(); o.select(); try { document.execCommand("copy"); ok(); } catch(e){ fb.textContent="Select the code and copy it (Ctrl/⌘ + C)."; } }
+  });
+  var armed=false, timer=null;
+  $("pcLoad").addEventListener("click", function(){
+    var fb=$("pcLoadFb"), btn=$("pcLoad");
+    read($("pcIn").value).then(function(st){
+      if (!st || typeof st!=="object" || !("gr" in st)) throw "This code is empty or broken.";
+      if (!armed){ armed=true; btn.classList.add("armed"); btn.textContent="Tap again to replace the work on this device"; fb.className="feedback"; fb.textContent="Loading the code replaces anything already done on this device."+(st.name?" Code belongs to: "+st.name+".":"");
+        timer=setTimeout(function(){ armed=false; btn.classList.remove("armed"); btn.textContent="Load my progress"; },6000); return; }
+      clearTimeout(timer);
+      try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e){ throw "This browser is blocking saving (private window?). Use a normal window."; }
+      fb.className="feedback ok"; fb.textContent="Progress loaded! Reopening the page…";
+      setTimeout(function(){ location.hash=""; location.reload(); },600);
+    }).catch(function(msg){ armed=false; clearTimeout(timer); btn.classList.remove("armed"); btn.textContent="Load my progress"; fb.className="feedback bad"; fb.textContent=typeof msg==="string"?msg:"This code could not be read. Copy the whole code and try again."; });
+  });
+})();
 </script>
 </body></html>
