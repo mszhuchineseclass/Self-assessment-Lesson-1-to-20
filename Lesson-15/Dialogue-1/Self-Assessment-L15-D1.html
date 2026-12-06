@@ -165,6 +165,13 @@ input.zh,textarea.zh{font-family:var(--han);font-size:20px}
 .d-status .key{font-family:var(--han);font-size:19px;color:var(--fg);font-weight:600}
 .zh[readonly]{opacity:.9;cursor:default}
 .pts-note{font-weight:600}
+.q-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.q-btns button{padding:5px 14px;font-size:15px}
+.d-btns{grid-column:2 / span 2}
+.tries-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:4px;font-size:15px}
+.tries-box b.t{font-size:16px}
+.tries-box .steps{display:flex;flex-wrap:wrap;gap:4px 18px}
+.tries-box .steps span b{color:var(--accent)}
 .format-note{background:var(--soft);border-radius:12px;padding:12px 16px;display:grid;gap:6px}
 .format-note b{font-weight:700}
 .words-note{background:var(--word-bg);border:1px solid var(--word-bd)}
@@ -256,7 +263,7 @@ td:last-child,th:last-child{text-align:right}
 @media (max-width:700px){.cw-layout{grid-template-columns:1fr}}
 .pc-code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:70px;margin:8px 0;word-break:break-all}
 #pcOut{user-select:all;-webkit-user-select:all}
-.pc-top{margin:10px 0 0;font-size:14px}.pc-top a{color:var(--accent);font-weight:600}
+.pc-top{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#fff7d6;border:2px dashed #e0a100;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;color:#5a4300}.pc-top a{background:#e0a100;color:#241a00;border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none;white-space:nowrap}.pc-top a:hover{background:#c98f00}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pc-top{background:#3a3214;color:#f3dc8a}}:root[data-theme="dark"] .pc-top{background:#3a3214;color:#f3dc8a}
 .sure-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:grid;place-items:center;padding:16px}
 .sure-box{background:var(--surface);color:var(--fg);border-radius:16px;border:2px solid var(--bad);max-width:440px;width:100%;padding:22px;display:grid;gap:12px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
 .sure-box h3{font:700 22px/1.3 var(--display);margin:0;color:var(--bad)}
@@ -272,14 +279,15 @@ td:last-child,th:last-child{text-align:right}
     <small>Self-Assessment</small>
     <h1>Lesson 15 Dialogue 1 <span class="han">看病</span></h1>
     <p>Work through every part. Use <b>Check</b> to see how you did and fix mistakes. When you finish, enter your name and screenshot your completion card for Canvas.</p>
+    <p class="pc-top" id="pcTop">Started on another device? <a href="#sec-pc">Load your progress code ↓</a></p>
+    <div class="tries-box" id="triesBox" hidden></div>
     <div class="points" id="pointPills"></div>
-    <p class="pc-top" id="pcTop">Started on another device? <a href="#sec-pc">Load your progress code</a></p>
   </section>
 
   <!-- 1 Crossword -->
   <section class="card" id="sec-cw">
     <div class="card-head"><h2><span class="num">1</span>Crossword</h2><span class="pill" id="pill-crossword"></span></div>
-    <p class="directions">Complete the crossword using <b>Pinyin</b> (no tone marks). Tap a clue or a box to start typing. Tap the same box again to switch between across and down. After your first <b>Check</b>, you get <b>3 chances</b> to fix mistakes and check again.</p>
+    <p class="directions">Complete the crossword using <b>Pinyin</b> (no tone marks). Tap a clue or a box to start typing. Tap the same box again to switch between across and down.</p>
     <div class="cw-layout">
       <div class="grid-scroll"><div class="cw" id="cw" role="grid" aria-label="Crossword puzzle"></div></div>
       <div class="clues">
@@ -306,33 +314,33 @@ td:last-child,th:last-child{text-align:right}
   <!-- 2 Unscramble -->
   <section class="card" id="sec-us">
     <div class="card-head"><h2><span class="num">2</span>Unscramble</h2><span class="pill" id="pill-unscramble"></span></div>
-    <p class="directions">Tap the words in the right order, or <b>drag</b> a word to any spot in your sentence. Tap a word in your sentence (or drag it back down) to remove it. You get <b>4 tries</b>: 1st wrong try — how many words are in the wrong place; 2nd — a grammar hint; 3rd — the correct answer; 4th — fix your sentence to earn the points.</p>
+    <p class="directions">Tap the words in the right order, or <b>drag</b> a word to any spot in your sentence. Tap a word in your sentence (or drag it back down) to remove it. Tap <b>Check</b> under a sentence to check it.</p>
     <div id="unscramble"></div>
-    <div class="row"><button class="primary" id="usCheck">Check sentences</button><button type="button" class="reset" id="usReset">Reset unscramble</button></div>
+    <div class="row"><button class="primary" id="usCheck">Check all sentences</button></div>
     <p class="feedback" id="usFb" aria-live="polite"></p>
   </section>
 
   <!-- 3 Grammar -->
   <section class="card" id="sec-gr">
     <div class="card-head"><h2><span class="num">3</span>Grammar</h2><span class="pill" id="pill-grammar"></span></div>
-    <p class="directions">Answer each question. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistake to earn the points.</p>
+    <p class="directions">Answer each question, then tap <b>Check</b> under it.</p>
     <div id="grammar"></div>
-    <div class="row"><button class="primary" id="grCheck">Check grammar</button><button type="button" class="reset" id="grReset">Reset grammar</button></div>
+    <div class="row"><button class="primary" id="grCheck">Check all grammar</button></div>
     <p class="feedback" id="grFb" aria-live="polite"></p>
   </section>
 
   <!-- Reading (only when the lesson has it) -->
   <section class="card" id="sec-x" hidden>
     <div class="card-head"><h2><span class="num"></span><span id="xTitle">Extra</span></h2><span class="pill" id="pill-x"></span></div>
-    <p class="directions" id="xDir">Answer each question. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistake to earn the points.</p>
+    <p class="directions" id="xDir">Answer each question, then tap <b>Check</b> under it.</p>
     <div id="extra"></div>
-    <div class="row"><button class="primary" id="xCheck">Check answers</button><button type="button" class="reset" id="xReset">Reset</button></div>
+    <div class="row"><button class="primary" id="xCheck">Check answers</button></div>
     <p class="feedback" id="xFb" aria-live="polite"></p>
   </section>
 
   <section class="card" id="sec-rd" hidden>
     <div class="card-head"><h2><span class="num"></span><span id="rdTitle">Reading</span></h2><span class="pill" id="pill-reading"></span></div>
-    <p class="directions" id="rdDir">Read and answer each question in Chinese. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistake to earn the points.</p>
+    <p class="directions" id="rdDir">Read and answer each question in Chinese, then tap <b>Check</b> under it.</p>
     <div id="reading"></div>
     <div class="row"><button class="primary" id="rdCheck">Check reading</button><button type="button" class="reset" id="rdReset">Reset reading</button></div>
     <p class="feedback" id="rdFb" aria-live="polite"></p>
@@ -360,13 +368,13 @@ td:last-child,th:last-child{text-align:right}
   <!-- 4 Dictation -->
   <section class="card" id="sec-di">
     <div class="card-head"><h2><span class="num">4</span>Dictation</h2><span class="pill" id="pill-dictation"></span></div>
-    <p class="directions">Listen and type what you hear in Chinese characters. Accuracy counts. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistakes to earn the points.</p>
+    <p class="directions">Listen and type what you hear in Chinese characters. Accuracy counts. Tap <b>Check</b> under a sentence to check it.</p>
     <p class="pts-note" id="diPts"></p>
     <div class="format-note" id="diFormat" hidden></div>
     <div class="format-note words-note" id="diWords" hidden></div>
     <div class="audio-links" id="audioLinks"></div>
     <div class="dict" id="dict"></div>
-    <div class="row"><span id="diCheckRow"><button class="primary" id="diCheck">Check dictation</button></span><button type="button" class="reset" id="diReset">Reset dictation</button></div>
+    <div class="row"><span id="diCheckRow"><button class="primary" id="diCheck">Check all dictation</button></span></div>
     <p class="feedback" id="diFb" aria-live="polite"></p>
   </section>
 
@@ -399,7 +407,7 @@ td:last-child,th:last-child{text-align:right}
 
 <script>
 /* ============ LESSON DATA (generated) ============ */
-var CFG = {"id": "l15d1", "lesson": 15, "dialogue": 1, "zh": "看病", "audio": [{"label": "Audio", "src": "audio/L15.1-Long.mp3", "before": 0}], "diTeacher": true, "diNote": "<b>Heads up!</b><span>The speech speed in this recording is significantly faster and longer. You may pause at any time and listen to the audio several times. When you finish, play the whole recording once more from start to finish without pausing, and see if you can keep up with the native speaker.</span>", "dictation": [{"answer": "高文中的姐姐上个星期过生日。高文中把没吃完的蛋糕放在冰箱里。蛋糕放了五六天了。昨天晚上他吃了几口。夜里肚子就疼起来。今天早上上了好几次厕所。他的肚子疼极了，就去医院看病。医生给他检查，说他是吃蛋糕把肚子吃坏了。高文中不喜欢打针。医生说不用打针，吃药就可以。那种药每天吃三次，每次两片，饭前吃饭后吃都行。医生还说，最好二十四个小时别吃饭。高文中觉得这个办法不好。", "points": 15, "long": true, "alt": ["高文中的姐姐上个星期过生日。高文中把没吃完的蛋糕放在冰箱里。蛋糕放了五六天了。昨天晚上他吃了几口。夜里肚子就疼起来了。今天早上上了好几次厕所。他的肚子疼极了，就去医院看病。医生给他检查，说他是吃蛋糕把肚子吃坏了。高文中不喜欢打针。医生说不用打针，吃药就可以。那种药每天吃三次，每次两片，饭前吃饭后吃都行。医生还说，最好二十四个小时别吃饭。高文中觉得这个办法不好。"]}], "grammar": [{"id": "g1a", "tag": "…死了", "label": "Translate: I am starving.", "type": "text", "pts": 3, "accept": ["我饿死了", "我快饿死了", "饿死我了", "我快要饿死了"], "hint": "Adjective + 死了 = extremely …: 我 + 饿 + 死了.", "model": "我饿死了。"}, {"id": "g1b", "tag": "…死了", "label": "Translate: Getting shots is extremely painful.", "type": "text", "pts": 3, "accept": ["打针疼死了", "打针痛死了", "打针疼死人了", "打针痛死人了"], "hint": "打针 (get a shot) + 疼 + 死了.", "model": "打针疼死了。"}, {"id": "g2a", "tag": "起来", "label": "Translate: We started to chat as soon as we met.", "type": "text", "pts": 3, "accept": ["我们一见面就聊起天来了", "我们一见面就聊起天儿来了", "我们一见面就聊起天来", "我们一见面就聊起天儿来", "我们一见面就聊起来了", "我们一见面就开始聊天了", "我们一见面就开始聊天儿了", "我们一见面就开始聊天", "我们一见面就开始聊天儿"], "hint": "一…就… + verb + 起 + object + 来: 我们一见面就聊起天来了.", "model": "我们一见面就聊起天来了。"}, {"id": "g2b", "tag": "起来", "label": "Translate: He started to play with his cell phone as soon as he got home.", "type": "text", "pts": 3, "accept": ["他一回家就玩起手机来了", "他一回家就玩起手机来", "他一回家就开始玩手机了", "他一回家就开始玩手机", "他一回家就玩起手机了", "他一到家就玩起手机来了", "他一到家就玩起手机来", "他一到家就开始玩手机了", "他一到家就开始玩手机", "他一到家就玩起手机了", "他一回到家就玩起手机来了", "他一回到家就玩起手机来", "他一回到家就开始玩手机了", "他一回到家就开始玩手机", "他一回到家就玩起手机了"], "hint": "一 + 回家 + 就 + 玩 + 起 + 手机 + 来了: the object goes between 起 and 来.", "model": "他一回家就玩起手机来了。"}, {"id": "g3", "tag": "次", "label": "Translate: I took medicine three times yesterday.", "type": "text", "pts": 3, "accept": ["我昨天吃了三次药", "昨天我吃了三次药", "我昨天吃药吃了三次", "昨天我吃药吃了三次"], "hint": "Verb + 了 + number + 次 + object: 吃了 + 三次 + 药.", "model": "我昨天吃了三次药。"}, {"id": "g4a", "tag": "把", "label": "Which one is correct?", "type": "mc", "pts": 2, "choices": ["你放笔在桌子上。", "你把笔放在桌子上。"], "correct": 1, "hint": "Subject + 把 + object + verb + other element (在桌子上)."}, {"id": "g4b", "tag": "把", "label": "Rearrange these words to form a sentence with 把:<br>小明 / 放 / 杯子 / 在 / 桌子上", "type": "text", "pts": 3, "accept": ["小明把杯子放在桌子上"], "hint": "小明 + 把 + 杯子 + 放 + 在桌子上.", "model": "小明把杯子放在桌子上。"}, {"id": "g4c", "tag": "把", "label": "Rearrange these words to form a sentence with 把:<br>请你 / 给 / 我 / 看看 / 你的照片", "type": "text", "pts": 3, "accept": ["请你把你的照片给我看看"], "hint": "请你 + 把 + 你的照片 + 给我 + 看看.", "model": "请你把你的照片给我看看。"}, {"id": "g4d", "tag": "把", "label": "Rearrange these words to form a sentence with 把:<br>你 / 给 / 老师 / 功课", "type": "text", "pts": 3, "accept": ["你把功课给老师", "你把功课给老师吧"], "hint": "你 + 把 + 功课 + 给 + 老师.", "model": "你把功课给老师。"}], "readingTitle": "对话 Dialogue", "readingIntro": "Read the dialogue between Gao Wenzhong and the doctor. Type the missing Chinese word in each blank (1.5 points each). 1st wrong try: English hint. 2nd wrong try: English + pinyin hint. 3rd wrong try: you’ll see the correct answer. 4th try: fix your mistake to earn the points.", "readingBtn": "dialogue", "passage": "<p><span class=\"sp\">高文中：</span>医生，我[[1]]疼死了。昨天晚上我吃了几口[[2]]，夜里肚子就疼[[3]]了，今天早上上了好几次厕所。</p><p><span class=\"sp\">医生：</span>你[[4]]蛋糕放在哪儿了？</p><p><span class=\"sp\">高文中：</span>放在[[5]]里了。</p><p><span class=\"sp\">医生：</span>放了几天了？</p><p><span class=\"sp\">高文中：</span>五、六天了。</p><p><span class=\"sp\">医生：</span>你吃蛋糕[[6]]肚子吃坏了。</p><p><span class=\"sp\">高文中：</span>要不要[[7]]？</p><p><span class=\"sp\">医生：</span>不用打针，你吃这种药就可以。一天三[[8]]，一次两片。</p><p><span class=\"sp\">高文中：</span>医生，饭前吃还是饭后吃？</p><p><span class=\"sp\">医生：</span>饭前饭后都可以。不过，你[[9]]二十四小时不要吃饭。</p><p><span class=\"sp\">高文中：</span>那我不是要[[10]]死了吗？</p>", "reading": [{"id": "e1", "tag": "Blank 1", "label": "Blank 1", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["肚子"], "model": "肚子", "hints": ["English: stomach; belly", "English: stomach; belly · Pinyin: dùzi"]}, {"id": "e2", "tag": "Blank 2", "label": "Blank 2", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["蛋糕"], "model": "蛋糕", "hints": ["English: cake", "English: cake · Pinyin: dàngāo"]}, {"id": "e3", "tag": "Blank 3", "label": "Blank 3", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["起来"], "model": "起来", "hints": ["English: (verb +) 起来 = to start to …", "English: (verb +) 起来 = to start to … · Pinyin: qǐlai"]}, {"id": "e4", "tag": "Blank 4", "label": "Blank 4", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["把"], "model": "把", "hints": ["English: (the 把 construction: 把 + object + verb)", "English: (the 把 construction: 把 + object + verb) · Pinyin: bǎ"]}, {"id": "e5", "tag": "Blank 5", "label": "Blank 5", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["冰箱"], "model": "冰箱", "hints": ["English: refrigerator", "English: refrigerator · Pinyin: bīngxiāng"]}, {"id": "e6", "tag": "Blank 6", "label": "Blank 6", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["把"], "model": "把", "hints": ["English: (the 把 construction: 把 + object + verb + result)", "English: (the 把 construction: 把 + object + verb + result) · Pinyin: bǎ"]}, {"id": "e7", "tag": "Blank 7", "label": "Blank 7", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["打针"], "model": "打针", "hints": ["English: to get an injection", "English: to get an injection · Pinyin: dǎ zhēn"]}, {"id": "e8", "tag": "Blank 8", "label": "Blank 8", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["次"], "model": "次", "hints": ["English: (measure word for times)", "English: (measure word for times) · Pinyin: cì"]}, {"id": "e9", "tag": "Blank 9", "label": "Blank 9", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["最好"], "model": "最好", "hints": ["English: had better; it’s best to", "English: had better; it’s best to · Pinyin: zuìhǎo"]}, {"id": "e10", "tag": "Blank 10", "label": "Blank 10", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["饿"], "model": "饿", "hints": ["English: hungry", "English: hungry · Pinyin: è"]}], "writing": {"points": 10, "prompt": "In the text, Gao Wenzhong went to see the doctor. He had a stomach ache. <b>Imagine you are the doctor.</b> Note down Gao Wenzhong’s symptoms, make a diagnosis and write a prescription in Chinese.<br><br><span class=\"han\">病人：高文中<br>症状 (zhèngzhuàng; symptoms)：<br>诊断 (zhěnduàn; diagnosis)：<br>处方 (chǔfāng; prescription)：吃药：一天____次，一次____片，饭前/饭后</span>", "bank": ["肚子疼", "上厕所", "吃坏了", "发烧", "打针", "吃药", "一天…次", "一次…片", "饭前", "饭后", "最好"], "minChars": 25, "label": "Your doctor’s note (in Chinese characters)", "placeholder": "症状：\n诊断：\n处方：吃药：一天__次，一次__片，饭前/饭后"}, "unscramble": []};
+var CFG = {"id": "l15d1", "lesson": 15, "dialogue": 1, "zh": "看病", "audio": [{"label": "Audio", "src": "audio/L15.1-Long.mp3", "before": 0}], "diTeacher": true, "diNote": "<b>Heads up!</b><span>The speech speed in this recording is significantly faster and longer. You may pause at any time and listen to the audio several times. When you finish, play the whole recording once more from start to finish without pausing, and see if you can keep up with the native speaker.</span>", "dictation": [{"answer": "高文中的姐姐上个星期过生日。高文中把没吃完的蛋糕放在冰箱里。蛋糕放了五六天了。昨天晚上他吃了几口。夜里肚子就疼起来。今天早上上了好几次厕所。他的肚子疼极了，就去医院看病。医生给他检查，说他是吃蛋糕把肚子吃坏了。高文中不喜欢打针。医生说不用打针，吃药就可以。那种药每天吃三次，每次两片，饭前吃饭后吃都行。医生还说，最好二十四个小时别吃饭。高文中觉得这个办法不好。", "points": 15, "long": true, "alt": ["高文中的姐姐上个星期过生日。高文中把没吃完的蛋糕放在冰箱里。蛋糕放了五六天了。昨天晚上他吃了几口。夜里肚子就疼起来了。今天早上上了好几次厕所。他的肚子疼极了，就去医院看病。医生给他检查，说他是吃蛋糕把肚子吃坏了。高文中不喜欢打针。医生说不用打针，吃药就可以。那种药每天吃三次，每次两片，饭前吃饭后吃都行。医生还说，最好二十四个小时别吃饭。高文中觉得这个办法不好。"]}], "grammar": [{"id": "g1a", "tag": "…死了", "label": "Translate: I am starving.", "type": "text", "pts": 3, "accept": ["我饿死了", "我快饿死了", "饿死我了", "我快要饿死了"], "hint": "Adjective + 死了 = extremely …: 我 + 饿 + 死了.", "model": "我饿死了。"}, {"id": "g1b", "tag": "…死了", "label": "Translate: Getting shots is extremely painful.", "type": "text", "pts": 3, "accept": ["打针疼死了", "打针痛死了", "打针疼死人了", "打针痛死人了"], "hint": "打针 (get a shot) + 疼 + 死了.", "model": "打针疼死了。"}, {"id": "g2a", "tag": "起来", "label": "Translate: We started to chat as soon as we met.", "type": "text", "pts": 3, "accept": ["我们一见面就聊起天来了", "我们一见面就聊起天儿来了", "我们一见面就聊起天来", "我们一见面就聊起天儿来", "我们一见面就聊起来了", "我们一见面就开始聊天了", "我们一见面就开始聊天儿了", "我们一见面就开始聊天", "我们一见面就开始聊天儿"], "hint": "一…就… + verb + 起 + object + 来: 我们一见面就聊起天来了.", "model": "我们一见面就聊起天来了。"}, {"id": "g2b", "tag": "起来", "label": "Translate: He started to play with his cell phone as soon as he got home.", "type": "text", "pts": 3, "accept": ["他一回家就玩起手机来了", "他一回家就玩起手机来", "他一回家就开始玩手机了", "他一回家就开始玩手机", "他一回家就玩起手机了", "他一到家就玩起手机来了", "他一到家就玩起手机来", "他一到家就开始玩手机了", "他一到家就开始玩手机", "他一到家就玩起手机了", "他一回到家就玩起手机来了", "他一回到家就玩起手机来", "他一回到家就开始玩手机了", "他一回到家就开始玩手机", "他一回到家就玩起手机了"], "hint": "一 + 回家 + 就 + 玩 + 起 + 手机 + 来了: the object goes between 起 and 来.", "model": "他一回家就玩起手机来了。"}, {"id": "g3", "tag": "次", "label": "Translate: I took medicine three times yesterday.", "type": "text", "pts": 3, "accept": ["我昨天吃了三次药", "昨天我吃了三次药", "我昨天吃药吃了三次", "昨天我吃药吃了三次"], "hint": "Verb + 了 + number + 次 + object: 吃了 + 三次 + 药.", "model": "我昨天吃了三次药。"}, {"id": "g4a", "tag": "把", "label": "Which one is correct?", "type": "mc", "pts": 2, "choices": ["你放笔在桌子上。", "你把笔放在桌子上。"], "correct": 1, "hint": "Subject + 把 + object + verb + other element (在桌子上)."}, {"id": "g4b", "tag": "把", "label": "Rearrange these words to form a sentence with 把:<br>小明 / 放 / 杯子 / 在 / 桌子上", "type": "text", "pts": 3, "accept": ["小明把杯子放在桌子上"], "hint": "小明 + 把 + 杯子 + 放 + 在桌子上.", "model": "小明把杯子放在桌子上。"}, {"id": "g4c", "tag": "把", "label": "Rearrange these words to form a sentence with 把:<br>请你 / 给 / 我 / 看看 / 你的照片", "type": "text", "pts": 3, "accept": ["请你把你的照片给我看看"], "hint": "请你 + 把 + 你的照片 + 给我 + 看看.", "model": "请你把你的照片给我看看。"}, {"id": "g4d", "tag": "把", "label": "Rearrange these words to form a sentence with 把:<br>你 / 给 / 老师 / 功课", "type": "text", "pts": 3, "accept": ["你把功课给老师", "你把功课给老师吧"], "hint": "你 + 把 + 功课 + 给 + 老师.", "model": "你把功课给老师。"}], "readingTitle": "对话 Dialogue", "readingIntro": "Read the dialogue between Gao Wenzhong and the doctor. Type the missing Chinese word in each blank (1.5 points each).", "readingBtn": "dialogue", "passage": "<p><span class=\"sp\">高文中：</span>医生，我[[1]]疼死了。昨天晚上我吃了几口[[2]]，夜里肚子就疼[[3]]了，今天早上上了好几次厕所。</p><p><span class=\"sp\">医生：</span>你[[4]]蛋糕放在哪儿了？</p><p><span class=\"sp\">高文中：</span>放在[[5]]里了。</p><p><span class=\"sp\">医生：</span>放了几天了？</p><p><span class=\"sp\">高文中：</span>五、六天了。</p><p><span class=\"sp\">医生：</span>你吃蛋糕[[6]]肚子吃坏了。</p><p><span class=\"sp\">高文中：</span>要不要[[7]]？</p><p><span class=\"sp\">医生：</span>不用打针，你吃这种药就可以。一天三[[8]]，一次两片。</p><p><span class=\"sp\">高文中：</span>医生，饭前吃还是饭后吃？</p><p><span class=\"sp\">医生：</span>饭前饭后都可以。不过，你[[9]]二十四小时不要吃饭。</p><p><span class=\"sp\">高文中：</span>那我不是要[[10]]死了吗？</p>", "reading": [{"id": "e1", "tag": "Blank 1", "label": "Blank 1", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["肚子"], "model": "肚子", "hints": ["English: stomach; belly", "English: stomach; belly · Pinyin: dùzi"]}, {"id": "e2", "tag": "Blank 2", "label": "Blank 2", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["蛋糕"], "model": "蛋糕", "hints": ["English: cake", "English: cake · Pinyin: dàngāo"]}, {"id": "e3", "tag": "Blank 3", "label": "Blank 3", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["起来"], "model": "起来", "hints": ["English: (verb +) 起来 = to start to …", "English: (verb +) 起来 = to start to … · Pinyin: qǐlai"]}, {"id": "e4", "tag": "Blank 4", "label": "Blank 4", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["把"], "model": "把", "hints": ["English: (the 把 construction: 把 + object + verb)", "English: (the 把 construction: 把 + object + verb) · Pinyin: bǎ"]}, {"id": "e5", "tag": "Blank 5", "label": "Blank 5", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["冰箱"], "model": "冰箱", "hints": ["English: refrigerator", "English: refrigerator · Pinyin: bīngxiāng"]}, {"id": "e6", "tag": "Blank 6", "label": "Blank 6", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["把"], "model": "把", "hints": ["English: (the 把 construction: 把 + object + verb + result)", "English: (the 把 construction: 把 + object + verb + result) · Pinyin: bǎ"]}, {"id": "e7", "tag": "Blank 7", "label": "Blank 7", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["打针"], "model": "打针", "hints": ["English: to get an injection", "English: to get an injection · Pinyin: dǎ zhēn"]}, {"id": "e8", "tag": "Blank 8", "label": "Blank 8", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["次"], "model": "次", "hints": ["English: (measure word for times)", "English: (measure word for times) · Pinyin: cì"]}, {"id": "e9", "tag": "Blank 9", "label": "Blank 9", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["最好"], "model": "最好", "hints": ["English: had better; it’s best to", "English: had better; it’s best to · Pinyin: zuìhǎo"]}, {"id": "e10", "tag": "Blank 10", "label": "Blank 10", "type": "text", "fixedPts": 1.5, "pts": 1.5, "accept": ["饿"], "model": "饿", "hints": ["English: hungry", "English: hungry · Pinyin: è"]}], "writing": {"points": 10, "prompt": "In the text, Gao Wenzhong went to see the doctor. He had a stomach ache. <b>Imagine you are the doctor.</b> Note down Gao Wenzhong’s symptoms, make a diagnosis and write a prescription in Chinese.<br><br><span class=\"han\">病人：高文中<br>症状 (zhèngzhuàng; symptoms)：<br>诊断 (zhěnduàn; diagnosis)：<br>处方 (chǔfāng; prescription)：吃药：一天____次，一次____片，饭前/饭后</span>", "bank": ["肚子疼", "上厕所", "吃坏了", "发烧", "打针", "吃药", "一天…次", "一次…片", "饭前", "饭后", "最好"], "minChars": 25, "label": "Your doctor’s note (in Chinese characters)", "placeholder": "症状：\n诊断：\n处方：吃药：一天__次，一次__片，饭前/饭后"}, "unscramble": []};
 /* ================================================= */
 var AUDIO_GROUPS=CFG.audio, DICTATION=CFG.dictation;
 function sum(a,f){ return a.reduce(function(t,x){ return t+f(x); },0); }
@@ -642,8 +650,11 @@ GRAMMAR.forEach(function(q){ if (q._sec==="rd" && CFG.passage) return; var i=_se
   }
   if (q.images){ var lab=q.type==="mc"?'</p>':(html.indexOf('</label>')>=0?'</label>':'</p>'); var k=html.indexOf(lab)+lab.length;
     html=html.slice(0,k)+'<div class="q-imgs">'+q.images.map(function(src){ return '<img src="'+src+'" alt="'+(q.imgAlt||"")+'">'; }).join("")+'</div>'+(q.ask?'<p class="q-ask han">'+q.ask+'</p>':'')+html.slice(k); }
+  html+='<div class="q-btns"><button type="button" class="primary q-check">Check</button><button type="button" class="reset q-reset">Reset</button></div>';
   html+='<p class="model" id="'+q.id+'-model" hidden></p>';
-  d.innerHTML=html; (q._sec==="rd"?rdBox:q._sec==="x"?xBox:grBox).appendChild(d);
+  d.innerHTML=html;
+  d.querySelector(".q-check").addEventListener("click", function(){ grCheckOne(q); });
+  d.querySelector(".q-reset").addEventListener("click", function(){ grResetOne(q); }); (q._sec==="rd"?rdBox:q._sec==="x"?xBox:grBox).appendChild(d);
 });
 if (CFG.passage){
   var ph='<div class="passage han">'+CFG.passage.replace(/\[\[(\d+)\]\]/g,function(_,n){ var q=READING[+n-1];
@@ -667,12 +678,13 @@ function secScore(sec){ var s=0; GRAMMAR.forEach(function(q){ if(q._sec===sec &&
 function grScore(){ return secScore("gr"); }
 function rdScore(){ return secScore("rd"); }
 function xScore(){ return secScore("x"); }
-var GR_TRIES=4;
+var GR_TRIES=3;
 var grState = (saved.grState && typeof saved.grState==="object") ? saved.grState : {};
 function grSt(q){ return grState[q.id] || (grState[q.id]={tries:0,done:null}); }
 function todayZh(){ var d=new Date(); return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"号，星期"+["天","一","二","三","四","五","六"][d.getDay()]; }
 function grAnswer(q){ if(q.type==="mc") return q.choices[q.correct]; if(q.type==="date") return todayZh(); return q.model||""; }
 function grLock(q, on){
+  var bx=document.querySelector('#q-'+q.id+' .q-check'); if (bx) bx.hidden=on;
   if (q.type==="mc") document.querySelectorAll('input[name="'+q.id+'"]').forEach(function(r){ r.disabled=on; });
   else $(q.id).readOnly=on;
 }
@@ -688,14 +700,21 @@ function grPaint0(q){
   if (st.done==="shown"){ mark(false); m.hidden=false; m.className="model answer";
     m.innerHTML = (q.type==="open"||q.type==="date" ? "Example answer: " : "Correct answer: ")+'<span class="key">'+esc(grAnswer(q))+'</span>';
     if (q.type==="mc") $(q.id+"-c"+q.correct).classList.add("right"); return; }
-  if (st.tries===1 || st.tries===2){ mark(false); m.hidden=false; m.className="model hint";
-    m.innerHTML='<b>Hint:</b> <span class="han">'+(q.hints ? q.hints[Math.min(st.tries,q.hints.length)-1] : (q.hint||"Read the grammar point again."))+'</span><br><span class="note">'+(GR_TRIES-st.tries)+' tries left.</span>'; }
-  else if (st.tries>=3){ mark(false); m.hidden=false; m.className="model answer";
+  if (st.tries===1){ mark(false); m.hidden=false; m.className="model hint";
+    m.innerHTML='<b>Hint:</b> <span class="han">'+(q.hints ? q.hints[0] : (q.hint||"Read the grammar point again."))+'</span><br><span class="note">'+(GR_TRIES-st.tries)+' tries left.</span>'; }
+  else if (st.tries>=2){ mark(false); m.hidden=false; m.className="model answer";
     m.innerHTML=(q.type==="open"||q.type==="date" ? "Example answer: " : "Correct answer: ")+'<span class="key">'+esc(grAnswer(q))+'</span><br><span class="note">Read the correct answer and fix your mistake. Check one more time to earn the points.</span>';
     if (q.type==="mc") $(q.id+"-c"+q.correct).classList.add("right"); }
 }
-function checkSec(sec, fbId, MAX, name){
-  GRAMMAR.forEach(function(q){ if (q._sec!==sec) return;
+function grSecArgs(sec){ return sec==="gr" ? ["grFb",GR_MAX,"Grammar"] : sec==="x" ? ["xFb",X_MAX,(CFG.extra&&CFG.extra.title)||"Extra"] : ["rdFb",RD_MAX,CFG.readingTitle||"Reading"]; }
+function grCheckOne(q){ var g=grSecArgs(q._sec); checkSec(q._sec, g[0], g[1], g[2], q); }
+function grResetOne(q){ var fin=!!grSt(q).done;
+  if (q.type==="mc"){ document.querySelectorAll('input[name="'+q.id+'"]').forEach(function(r){ r.checked=false; }); document.querySelectorAll('#q-'+q.id+' .choice').forEach(function(x){x.classList.remove("ok-field","bad-field");}); }
+  else { $(q.id).value=""; $(q.id).classList.remove("ok-field","bad-field"); }
+  if (fin){ grState[q.id]={tries:0,done:null}; grPaint(q); var g=grSecArgs(q._sec), fb=$(g[0]); if (fb.textContent){ var s=secScore(q._sec); fb.className="feedback "+(s===g[1]?"ok":"bad"); fb.textContent=s+" / "+g[1]+" points. Keep going!"; } }
+  if (q.type!=="mc") $(q.id).focus(); save(); }
+function checkSec(sec, fbId, MAX, name, only){
+  GRAMMAR.forEach(function(q){ if (q._sec!==sec) return; if (only && q!==only) return;
     var st=grSt(q), r=grItem(q);
     if (st.done) return;
     if (q.type==="mc" ? r.sel<0 : !r.ans) return;
@@ -707,7 +726,7 @@ function checkSec(sec, fbId, MAX, name){
   });
   var s=secScore(sec), fb=$(fbId), all=GRAMMAR.every(function(q){ return q._sec!==sec || grSt(q).done; });
   fb.className="feedback "+(s===MAX?"ok":"bad");
-  fb.textContent = s+" / "+MAX+" points. "+(s===MAX?"Great work!": all ? name+" finished. Review the correct answers." : "Read the hints, fix the red answers and check again.");
+  fb.textContent = s+" / "+MAX+" points. "+(s===MAX?"Great work!": all ? name+" finished. Review the correct answers." : only ? "Keep going!" : "Read the hints, fix the red answers and check again.");
   checked[sec]=true; save();
 }
 $("grCheck").addEventListener("click", function(){ checkSec("gr","grFb",GR_MAX,"Grammar"); });
@@ -718,7 +737,7 @@ $("rdCheck").addEventListener("click", function(){ checkSec("rd","rdFb",RD_MAX,C
 var UNSCRAMBLE = CFG.unscramble;
 var usState = (saved.us && saved.us.length===UNSCRAMBLE.length) ? saved.us : UNSCRAMBLE.map(function(){ return []; });
 var usBox=$("unscramble");
-var US_TRIES=4;
+var US_TRIES=3;
 var usT = (saved.usT && saved.usT.length===UNSCRAMBLE.length) ? saved.usT : UNSCRAMBLE.map(function(){ return {tries:0,done:null}; });
 function usDone(i){ return !!usT[i].done; }
 function renderUs(i){
@@ -726,7 +745,7 @@ function renderUs(i){
   slot.innerHTML=""; bank.innerHTML=""; wrap.classList.toggle("locked",lock);
   placed.forEach(function(ti,pos){ slot.appendChild(tileBtn(i,ti,"slot",pos,lock)); });
   it.tiles.forEach(function(t,ti){ if(placed.indexOf(ti)>=0) return; bank.appendChild(tileBtn(i,ti,"bank",-1,lock)); });
-  wrap.querySelector(".us-reset").disabled=lock;
+  wrap.querySelector(".us-check").hidden=lock;
 }
 function usChanged(i){ var slot=$("us-"+i).querySelector(".slot"); slot.classList.remove("ok-field","bad-field"); renderUs(i); save(); }
 function tileBtn(i,ti,from,pos,lock){
@@ -782,9 +801,11 @@ document.addEventListener("pointerup", usDragEnd);
 document.addEventListener("pointercancel", usDragEnd);
 UNSCRAMBLE.forEach(function(it,i){
   var d=document.createElement("div"); d.className="us-item"; d.id="us-"+i;
-  d.innerHTML='<div class="q-label"><b>'+(i+1)+'.</b><span class="hint">'+it.hint+'</span><span class="point">'+(it.pts||2)+' pts</span></div><div class="slot" aria-label="Your sentence"></div><div class="bank" aria-label="Word bank"></div><div class="row"><button type="button" class="us-reset">Reset</button></div><p class="model" id="us-model-'+i+'" hidden></p>';
+  d.innerHTML='<div class="q-label"><b>'+(i+1)+'.</b><span class="hint">'+it.hint+'</span><span class="point">'+(it.pts||2)+' pts</span></div><div class="slot" aria-label="Your sentence"></div><div class="bank" aria-label="Word bank"></div><div class="q-btns"><button type="button" class="primary us-check">Check</button><button type="button" class="reset us-reset">Reset</button></div><p class="model" id="us-model-'+i+'" hidden></p>';
   usBox.appendChild(d);
-  d.querySelector(".us-reset").addEventListener("click", function(){ if (usDone(i)) return; usState[i]=[]; usChanged(i); });
+  d.querySelector(".us-reset").addEventListener("click", function(){ var fin=usDone(i); usState[i]=[]; if (fin) usT[i]={tries:0,done:null}; usChanged(i); usPaint(i);
+    if (fin && $("usFb").textContent){ var s=usScore(); $("usFb").className="feedback "+(s===US_MAX?"ok":"bad"); $("usFb").textContent=s+" / "+US_MAX+" points. Keep going!"; } });
+  d.querySelector(".us-check").addEventListener("click", function(){ usCheckRun(i); });
   renderUs(i);
 });
 function usText(i){ return usState[i].map(function(ti){ return UNSCRAMBLE[i].tiles[ti]; }).join(""); }
@@ -812,13 +833,13 @@ function usPaint(i){
   if (st.done==="ok"){ slot.classList.add("ok-field"); m.hidden=false; m.className="model ok"; m.textContent="Correct!"; return; }
   slot.classList.add("bad-field"); m.hidden=false;
   if (st.done==="shown"){ m.className="model answer"; m.innerHTML='No more tries. Correct answer: <span class="key">'+esc(it.accept[0])+'</span>'; return; }
-  if (st.tries===1){ var n=st.wrong; m.className="model hint"; m.innerHTML='<b>Hint:</b> '+n+(n===1?" word is":" words are")+' in the wrong position.<br><span class="note">3 tries left.</span>'; }
-  else if (st.tries===2){ m.className="model hint"; m.innerHTML='<b>Grammar hint:</b> <span class="han">'+(it.ghint||"Think about the word order: subject + time + place + verb + object.")+'</span><br><span class="note">2 tries left.</span>'; }
+  if (st.tries===1){ m.className="model hint"; m.innerHTML='<b>Grammar hint:</b> <span class="han">'+(it.ghint||"Think about the word order: subject + time + place + verb + object.")+'</span><br><span class="note">2 tries left.</span>'; }
   else { m.className="model answer"; m.innerHTML='Correct answer: <span class="key">'+esc(it.accept[0])+'</span><br><span class="note">Read the correct answer and fix your sentence. Check one more time to earn the points.</span>'; }
 }
-$("usCheck").addEventListener("click", function(){
+function usCheckRun(only){
   var missing=false;
   UNSCRAMBLE.forEach(function(it,i){
+    if (only!=null && i!==only) return;
     var st=usT[i]; if (st.done) return;
     if (!usState[i].length) return;
     if (!usFull(i)){ missing=true; return; }
@@ -829,9 +850,10 @@ $("usCheck").addEventListener("click", function(){
   });
   var s=usScore(), fb=$("usFb"), all=UNSCRAMBLE.every(function(_,i){ return usDone(i); });
   fb.className="feedback "+(s===US_MAX?"ok":"bad");
-  fb.textContent = s+" / "+US_MAX+" points. "+(s===US_MAX?"Every sentence is in order!": missing ? "Use every word and punctuation tile in each sentence before checking." : all ? "Unscramble finished. Review the correct answers." : "Read the hints, fix the red sentences and check again.");
+  fb.textContent = s+" / "+US_MAX+" points. "+(s===US_MAX?"Every sentence is in order!": missing ? "Use every word and punctuation tile in "+(only!=null?"the sentence":"each sentence")+" before checking." : all ? "Unscramble finished. Review the correct answers." : only!=null ? "Keep going!" : "Read the hints, fix the red sentences and check again.");
   checked.us=true; save();
-});
+}
+$("usCheck").addEventListener("click", function(){ usCheckRun(null); });
 UNSCRAMBLE.forEach(function(_,i){ usPaint(i); });
 
 /* ---------- 4. Dictation ---------- */
@@ -858,12 +880,17 @@ DICTATION.forEach(function(d,i){
   var row=document.createElement("div"); row.className="d-row";
   row.innerHTML='<span class="idx">'+(i+1)+'</span>'+
     (d.long||(d.answer||"").length>12?'<textarea class="zh" id="di-'+i+'" placeholder="Type what you hear"></textarea>':'<input type="text" class="zh" id="di-'+i+'" autocomplete="off" placeholder="Type what you hear">')+
-    '<span class="d-pts">'+d.points+' pts</span><p class="d-status" id="di-st-'+i+'" aria-live="polite"></p>';
+    '<span class="d-pts">'+d.points+' pts</span>'+(graded?'<div class="q-btns d-btns"><button type="button" class="primary di-check">Check</button><button type="button" class="reset di-reset">Reset</button></div>':'')+'<p class="d-status" id="di-st-'+i+'" aria-live="polite"></p>';
   $("dict").appendChild(row);
+  if (graded){ row.querySelector(".di-check").addEventListener("click", function(){ diCheckRun(i); });
+    row.querySelector(".di-reset").addEventListener("click", function(){ var el=$("di-"+i), fin=el.readOnly; el.value=""; el.classList.remove("ok-field","bad-field");
+      if (fin){ el.readOnly=false; diTries[i]=0; diLast[i]=null; diPaint(i); diBtns(); $("diCheck").disabled=false; if ($("diFb").textContent && !CFG.diTeacher){ var s=diScore(); $("diFb").className="feedback "+(s===DI_MAX?"ok":"bad"); $("diFb").textContent=s+" / "+DI_MAX+" points. Keep going!"; } }
+      el.focus(); save(); }); }
 });
+function diBtns(){ DICTATION.forEach(function(_,i){ var b=$("di-"+i).closest(".d-row").querySelector(".di-check"); if (b) b.hidden=$("di-"+i).readOnly; }); }
 $("dict").addEventListener("input", function(e){ e.target.classList.remove("ok-field","bad-field"); save(); });
 var DI_TEACHER = !graded || !!CFG.diTeacher;
-if (graded && CFG.diTeacher){ document.querySelector("#sec-di .directions").innerHTML="Listen and type what you hear in Chinese characters. Accuracy counts. You get <b>4 tries</b>. 1st and 2nd wrong tries: you’ll see a hint. 3rd wrong try: you’ll see the correct answer. 4th try: read the correct answer and fix your mistakes."; }
+if (graded && CFG.diTeacher){ document.querySelector("#sec-di .directions").innerHTML="Listen and type what you hear in Chinese characters. Accuracy counts. Tap <b>Check</b> under the box to check it."; }
 if (graded && CFG.diTeacher){ var p0=document.createElement("p"); p0.className="note"; p0.textContent="Check your answer to practice. Ms. Zhu will grade this part. Your final answer appears on your completion card."; $("dict").after(p0); }
 if (!graded){ $("diCheckRow").hidden=true; var p=document.createElement("p"); p.className="note"; p.textContent="Ms. Zhu will grade this part. Your answers appear on your completion card."; $("dict").after(p); }
 function editDist(ans, key){
@@ -882,7 +909,7 @@ function charScore(ans, key){
   return Math.max(0, 1 - prev[a.length]/k.length);
 }
 function diScore(){ if(!graded) return null; var s=0; DICTATION.forEach(function(d,i){ if (d.tolerance!=null){ s+= diRight(i) ? d.points : 0; return; } s+=Math.max.apply(null,diKeys(d).map(function(k){ return charScore($("di-"+i).value,k); }))*d.points; }); return Math.round(s*2)/2; }
-var MAX_TRIES=3; var diLast=[];
+var MAX_TRIES=2; var diLast=[];
 var diTries = (saved.diTries && saved.diTries.length===DICTATION.length) ? saved.diTries : DICTATION.map(function(){ return 0; });
 function diKeys(d){ return [d.answer].concat(d.alt||[]); }
 function diMistakes(i){ var v=$("di-"+i).value; return Math.min.apply(null, diKeys(DICTATION[i]).map(function(k){ return editDist(v,k); })); }
@@ -901,19 +928,22 @@ function diPaint(i){
   else if (diTries[i]===MAX_TRIES){ st.className="d-status bad"; st.innerHTML='Correct answer: <span class="key">'+esc(d.answer)+'</span><br>Read the correct answer and fix your mistakes. Check one more time'+(CFG.diTeacher?'.':' to earn the points.')+tol; }
   else { var left=MAX_TRIES-diTries[i]; st.className="d-status bad"; var nm=diMistakes(i); st.innerHTML="<b>Hint:</b> "+nm+(nm===1?" character is":" characters are")+" wrong, missing or extra. Listen again and fix "+(nm===1?"it":"them")+"."+tol+" "+(MAX_TRIES+1-diTries[i])+" tries left."; }
 }
-$("diCheck").addEventListener("click", function(){
+function diCheckRun(only){
   DICTATION.forEach(function(d,i){
+    if (only!=null && i!==only) return;
     if ($("di-"+i).readOnly) return;
     if (!$("di-"+i).value.trim()) return;
     var dsig=normStrict($("di-"+i).value); if (!diRight(i) && diTries[i]>0 && diLast[i]===dsig) return; diLast[i]=dsig; diTries[i]++; diPaint(i);
   });
+  diBtns();
   var s=diScore(), fb=$("diFb"), all=DICTATION.every(function(_,i){ return diDone(i); });
   fb.className="feedback "+(s===DI_MAX?"ok":"bad");
-  if (CFG.diTeacher){ fb.className="feedback "+(DICTATION.every(function(_,i){ return diRight(i); })?"ok":"bad"); fb.textContent = DICTATION.every(function(_,i){ return diRight(i); }) ? "Every character is correct! Ms. Zhu will grade this part." : all ? "Dictation finished. Ms. Zhu will grade this part." : "Fix the red boxes and check again."; if (all) $("diCheck").disabled=true; checked.di=true; save(); return; }
-  fb.textContent=s+" / "+DI_MAX+" points. "+(s===DI_MAX?(DICTATION.every(function(_,i){ return diMistakes(i)===0; })?"Every character is correct!":"Full credit!"): all ? "Dictation finished." : "Fix the red boxes and check again.");
+  if (CFG.diTeacher){ fb.className="feedback "+(DICTATION.every(function(_,i){ return diRight(i); })?"ok":"bad"); fb.textContent = DICTATION.every(function(_,i){ return diRight(i); }) ? "Every character is correct! Ms. Zhu will grade this part." : all ? "Dictation finished. Ms. Zhu will grade this part." : only!=null ? "Keep going!" : "Fix the red boxes and check again."; if (all) $("diCheck").disabled=true; checked.di=true; save(); return; }
+  fb.textContent=s+" / "+DI_MAX+" points. "+(s===DI_MAX?(DICTATION.every(function(_,i){ return diMistakes(i)===0; })?"Every character is correct!":"Full credit!"): all ? "Dictation finished." : only!=null ? "Keep going!" : "Fix the red boxes and check again.");
   if (all) $("diCheck").disabled=true;
   checked.di=true; save();
-});
+}
+$("diCheck").addEventListener("click", function(){ diCheckRun(null); });
 
 /* ---------- Writing ---------- */
 if (CFG.writing){ var W=CFG.writing; $("sec-wr").hidden=false; $("wrPrompt").innerHTML=W.prompt;
@@ -998,6 +1028,24 @@ function collect(){
   o.diTries=diTries; o.cwT=cwT; o.usT=usT; o.ws=wsFound; o.grState=grState; o.wr=$("wr-text").value; o.wrc=[]; for (var ci=0;ci<CHAT_N;ci++) o.wrc.push($("wrc-"+ci).value); o.wrt=WR_TASKS.map(function(_,i){ return [$("wrt-"+i+"-l").value,$("wrt-"+i+"-p").value]; });
   return o;
 }
+(function triesBox(){
+  var names=[];
+  if (UNSCRAMBLE.length) names.push("Unscramble");
+  if (GRAMMAR.some(function(q){ return q._sec==="gr"; })) names.push("Grammar");
+  if (GRAMMAR.some(function(q){ return q._sec==="x"; })) names.push((CFG.extra&&CFG.extra.title)||"Extra");
+  if (GRAMMAR.some(function(q){ return q._sec==="rd"; })) names.push(CFG.readingTitle||"Reading");
+  if (graded && DICTATION.length) names.push("Dictation");
+  var hasCW = !$("sec-cw").hidden && !CFG.ws;
+  if (!names.length && !hasCW) return;
+  var list = names.length>1 ? names.slice(0,-1).join(", ")+" and "+names[names.length-1] : names[0];
+  var h='<b class="t">How checking works</b>';
+  if (names.length) h+='<p>Tap <b>Check</b> under each question to see how you did right away. Every question in '+list+' has <b>3 tries</b>:</p>'+
+    '<p class="steps"><span><b>1st</b> wrong try: a hint</span><span><b>2nd</b> wrong try: the correct answer</span><span><b>3rd</b> try: fix your answer to earn the points</span></p>';
+  if (names.length) h+='<p>Want a fresh start on a question? Tap <b>Reset</b> under it — on a finished question, Reset gives you 3 new tries.</p>';
+  if (CFG.passage) h+='<p>'+(CFG.readingTitle||"Reading")+': type the blanks, then tap <b>Check</b> under the passage.</p>';
+  if (hasCW) h+='<p>Crossword: after your first <b>Check</b>, you get <b>3 chances</b> to fix mistakes.</p>';
+  var tb=$("triesBox"); tb.innerHTML=h; tb.hidden=false;
+})();
 (function restore(){
   if (saved.cw) Object.keys(saved.cw).forEach(function(k){ if(cells[k]) cells[k].input.value=saved.cw[k]; });
   if (saved.gr) GRAMMAR.forEach(function(q){ var v=saved.gr[q.id]; if(v===undefined) return; if(q.type==="mc"){ if(v>=0) $(q.id+"-r"+v).checked=true; } else $(q.id).value=v; });
@@ -1009,7 +1057,7 @@ function collect(){
   if (saved.wrt) saved.wrt.forEach(function(v,i){ if($("wrt-"+i+"-l")){ $("wrt-"+i+"-l").value=v[0]||""; $("wrt-"+i+"-p").value=v[1]||""; } });
   wrCount();
   if (cwT){ cwLast=cwSig(); cwPaint(); }
-  if (graded){ DICTATION.forEach(function(_,i){ diPaint(i); }); if (DICTATION.every(function(_,i){ return diDone(i); })) $("diCheck").disabled=true; }
+  if (graded){ DICTATION.forEach(function(_,i){ diPaint(i); }); if (DICTATION.every(function(_,i){ return diDone(i); })) $("diCheck").disabled=true; diBtns(); }
 })();
 $("student-name").addEventListener("input", save);
 
@@ -1057,7 +1105,7 @@ function resetRD(){ resetSec("rd"); $("rdFb").textContent=""; }
 function resetX(){ resetSec("x"); $("xFb").textContent=""; }
 function resetDI(){
   document.querySelectorAll("#dict audio").forEach(function(a){ a.pause(); try{ a.currentTime=0; }catch(e){} });
-  DICTATION.forEach(function(_,i){ var el=$("di-"+i); el.value=""; el.readOnly=false; diTries[i]=0; diPaint(i); });
+  DICTATION.forEach(function(_,i){ var el=$("di-"+i); el.value=""; el.readOnly=false; diTries[i]=0; diPaint(i); }); if (graded) diBtns();
   $("diCheck").disabled=false; $("diFb").textContent=""; delete checked.di;
 }
 function confirmReset(btn, fn, doneMsg){
@@ -1071,11 +1119,8 @@ function confirmReset(btn, fn, doneMsg){
 }
 confirmReset($("cwReset"), resetCW, ["cwFb","Crossword reset. Try it again!"]);
 confirmReset($("wsReset"), resetWS, ["wsFb","Word search reset. Try it again!"]);
-confirmReset($("usReset"), resetUS, ["usFb","Unscramble reset. Try it again!"]);
-confirmReset($("grReset"), resetGR, ["grFb","Grammar reset. Try it again!"]);
-confirmReset($("xReset"), resetX, ["xFb","Reset. Try it again!"]);
+/* reset2 */ if (!CFG.passage) $("rdReset").hidden=true;
 confirmReset($("rdReset"), resetRD, ["rdFb","Reading reset. Try it again!"]);
-confirmReset($("diReset"), resetDI, ["diFb","Dictation reset. You have 3 new tries for each item."]);
 confirmReset($("wrReset"), resetWR, ["wrFb","Writing cleared."]);
 /* Redo the whole self-assessment: ask "Are you sure?" first (teacher) */
 (function(){
