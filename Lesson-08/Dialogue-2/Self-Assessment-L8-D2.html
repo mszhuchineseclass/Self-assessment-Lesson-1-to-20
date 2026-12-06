@@ -199,6 +199,10 @@ input.zh,textarea.zh{font-family:var(--han);font-size:20px}
 #receipt .total td{font:700 clamp(30px,6vw,44px)/1.2 var(--display);color:var(--total);padding-top:12px}
 #receipt .total td:first-child{font-size:clamp(20px,3.5vw,26px);vertical-align:middle}
 .rc-canvas{font-weight:700;font-size:18px}
+.rc-badges{display:flex;align-items:center;gap:4px;flex:none}
+.rc-sticker{width:clamp(84px,17vw,118px);height:auto;transform:rotate(8deg);filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 5px rgba(0,0,0,.25))}
+@media (prefers-reduced-motion:no-preference){.rc-sticker{animation:stickerpop .55s .25s cubic-bezier(.2,1.6,.4,1) both}}
+@keyframes stickerpop{from{transform:rotate(30deg) scale(.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
 .wr-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
 .wr-fig{margin:0;display:grid;gap:6px}
 .wr-fig img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -1062,6 +1066,17 @@ function collect(){
 $("student-name").addEventListener("input", save);
 
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+/* completion-card sticker: one random sticker per worksheet, no repeats across worksheets until all 38 are used */
+var STICKER_N=38;
+function pickSticker(){ var key="zhuSticker:"+(CFG.id||("l"+CFG.lesson+"d"+CFG.dialogue)), n=0;
+  try{ n=+localStorage.getItem(key)||0; }catch(e){}
+  if (n>=1 && n<=STICKER_N) return n;
+  var seen=[]; try{ seen=JSON.parse(localStorage.getItem("zhuStickersSeen")||"[]"); }catch(e){}
+  var pool=[], k; for (k=1;k<=STICKER_N;k++) if (seen.indexOf(k)<0) pool.push(k);
+  if (!pool.length){ seen=[]; for (k=1;k<=STICKER_N;k++) pool.push(k); }
+  n=pool[Math.floor(Math.random()*pool.length)]; seen.push(n);
+  try{ localStorage.setItem(key,String(n)); localStorage.setItem("zhuStickersSeen",JSON.stringify(seen)); }catch(e){}
+  return n; }
 $("finishBtn").addEventListener("click", function(){
   var name=$("student-name").value.trim(), fb=$("finFb");
   if (!name){ fb.className="feedback bad"; fb.textContent="Enter your name first."; $("student-name").focus(); return; }
@@ -1078,7 +1093,7 @@ $("finishBtn").addEventListener("click", function(){
     if (x.teacher){ pending=true; rows+='<tr><td>'+lbl+'</td><td>Teacher grades / '+x.max+'</td></tr>'; }
     else { var sc=x.score(); auto+=sc; maxAuto+=x.max; rows+='<tr><td>'+lbl+'</td><td>'+sc+' / '+x.max+'</td></tr>'; } });
   var html = '<div class="rc-top"><div class="rc-id"><span class="rc-lesson">Lesson '+CFG.lesson+' Dialogue '+CFG.dialogue+' Self-Assessment</span>'+
-    '<span class="rc-name">'+esc(name)+'</span></div>'+SEAL+'</div>'+
+    '<span class="rc-name">'+esc(name)+'</span></div><div class="rc-badges"><img class="rc-sticker" src="../../stickers/s'+("0"+pickSticker()).slice(-2)+'.webp" alt="Sticker" onerror="this.remove()">'+SEAL+'</div></div>'+
     '<table><thead><tr><th>Part</th><th>Score</th></tr></thead><tbody>'+
     rows+
     '<tr class="total"><td>'+(pending?'Total so far':'Total')+'</td><td>'+auto+' / '+maxAuto+'</td></tr></tbody></table>'+
